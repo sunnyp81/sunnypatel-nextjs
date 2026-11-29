@@ -142,7 +142,7 @@ export const AGENCY_SITES: AgencySite[] = [
         "window": "October to December 2025 vs July to September 2026, Search Console"
       }
     ],
-    "note": "Some lines compare different months of the year, so season plays a part."
+    "note": "Some lines compare different months of the year. Season plays a part in those lines."
   },
   {
     "sector": "Healthcare clinic",
@@ -183,7 +183,7 @@ export const AGENCY_SITES: AgencySite[] = [
         "window": "July to September 2025 vs 2026, Search Console"
       }
     ],
-    "note": "Not listed: organic search visits. It did not rise by 5% or more, or the site had no comparable data."
+    "note": "Not listed: organic search visits. It did not rise by 5% or more or the site had no comparable data."
   },
   {
     "sector": "Waste services company",
@@ -224,7 +224,7 @@ export const AGENCY_SITES: AgencySite[] = [
         "window": "July to September 2025 vs 2026, Bing Webmaster Tools"
       }
     ],
-    "note": "Not listed: organic search visits. It did not rise by 5% or more, or the site had no comparable data."
+    "note": "Not listed: organic search visits. It did not rise by 5% or more or the site had no comparable data."
   },
   {
     "sector": "Second site, sector not shown",
@@ -265,7 +265,7 @@ export const AGENCY_SITES: AgencySite[] = [
         "window": "July to September 2025 vs 2026, Bing Webmaster Tools"
       }
     ],
-    "note": "Some lines compare different months of the year, so season plays a part."
+    "note": "Some lines compare different months of the year. Season plays a part in those lines."
   },
   {
     "sector": "Vehicle listings site",
@@ -301,7 +301,7 @@ export const AGENCY_SITES: AgencySite[] = [
         "window": "July to September 2025 vs 2026, Bing Webmaster Tools"
       }
     ],
-    "note": "Not listed: clicks from Google and organic search visits. They did not rise by 5% or more, or the site had no comparable data."
+    "note": "Not listed: clicks from Google and organic search visits. They did not rise by 5% or more or the site had no comparable data."
   },
   {
     "sector": "Hotel",
@@ -332,7 +332,7 @@ export const AGENCY_SITES: AgencySite[] = [
         "window": "July to September 2025 vs 2026, Search Console"
       }
     ],
-    "note": "Not listed: clicks from Google. It did not rise by 5% or more, or the site had no comparable data."
+    "note": "Not listed: clicks from Google. It did not rise by 5% or more or the site had no comparable data."
   },
   {
     "sector": "Financial services firm",
@@ -358,7 +358,7 @@ export const AGENCY_SITES: AgencySite[] = [
         "window": "July to September 2025 vs 2026, Search Console"
       }
     ],
-    "note": "Not listed: clicks from Google. It did not rise by 5% or more, or the site had no comparable data."
+    "note": "Not listed: clicks from Google. It did not rise by 5% or more or the site had no comparable data."
   },
   {
     "sector": "Second healthcare clinic",
@@ -478,7 +478,7 @@ export const AGENCY_SITES: AgencySite[] = [
         "window": "May to September 2024 vs 2026, Google Analytics 4"
       }
     ],
-    "note": "Not listed: clicks from Google. It did not rise by 5% or more, or the site had no comparable data."
+    "note": "Not listed: clicks from Google. It did not rise by 5% or more or the site had no comparable data."
   },
   {
     "sector": "Third healthcare clinic",

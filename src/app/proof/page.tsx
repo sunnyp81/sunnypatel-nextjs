@@ -161,7 +161,7 @@ export default function ProofPage() {
           ))}
         </div>
         <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
-          Each total adds up only the sites where that measure grew. Each card shows the number of sites. Several sites fell on clicks or organic visits over the same period. These totals do not claim that every client grew. AI assistant visits started near zero in 2024. The cards show counts instead of a percentage. A few sites have shorter windows because tracking started later or the contract ended. All 16 sites gained AI assistant visits. 14 of 16 grew on at least one Google or Bing search measure, 13 on Google alone.
+          Each total adds up only the sites where that measure grew. Each card shows the number of sites. Several sites fell on clicks or organic visits over the same period. These totals do not claim that every client grew. AI assistant visits started near zero in 2024. The cards show counts instead of a percentage. A few sites have shorter windows because tracking started later or the contract ended. All 16 sites gained AI assistant visits. 14 of 16 grew on at least one Google or Bing search measure. 13 grew on Google alone.
         </p>
         <h3 id="agency-results-sites" className="mb-2 scroll-mt-28 text-base font-bold text-foreground" style={{ fontFamily: "var(--font-heading)" }}>
           All 16 sites, one by one

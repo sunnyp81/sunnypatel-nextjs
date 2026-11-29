@@ -199,7 +199,7 @@ export const FACT_GROUPS: FactGroup[] = [
       {
         id: "F31",
         label: "Sites that grew",
-        value: "All 16 sites gained AI assistant visits. 14 of 16 grew on at least one Google or Bing search measure, 13 on Google alone",
+        value: "All 16 sites gained AI assistant visits. 14 of 16 grew on at least one Google or Bing search measure. 13 grew on Google alone",
         source: "/proof/#agency-results",
         sourceLabel: "Proof",
       },

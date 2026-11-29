@@ -47,7 +47,7 @@ export function AgencyResultsPeak() {
   return (
     <div className={styles.peak}>
       <div className={styles.peakPick}>
-        <h3 className={styles.heading}>The biggest wins, drawn</h3>
+        <h3 className={styles.heading}>The biggest wins on a chart</h3>
         <p className={styles.help}>Pick a site to draw its line. Change the measure on the chart.</p>
         <ul className={styles.peakList}>
           {featured.map((s, i) => {
@@ -67,7 +67,7 @@ export function AgencyResultsPeak() {
                   </span>
                   <span className={styles.peakMeasure}>
                     {lead.measure}
-                    {lead.times ? `, ${lead.times} times the starting number` : ""}
+                    {lead.times ? `: ${lead.times} times the starting number` : ""}
                   </span>
                 </button>
               </li>
@@ -110,7 +110,7 @@ export function AgencyResultsPeak() {
           )}
         </div>
         <figcaption className={styles.peakCaption}>
-          {site.sector}. {line.measure}: {line.beforeText} in {line.from} to {line.afterText} in {line.to}. Two measured periods joined by a line. Rounded numbers.
+          {site.sector}. {line.measure}: {line.beforeText} in {line.from} to {line.afterText} in {line.to}. The line joins two measured periods. The numbers are rounded.
         </figcaption>
       </figure>
     </div>

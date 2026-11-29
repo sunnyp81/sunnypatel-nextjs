@@ -86,7 +86,7 @@ export function AgencyResultsExplorer() {
         <p className={styles.status} role="status">
           {active
             ? `${active.label}: ${listed} of ${AGENCY_SITES.length} cards list it. Those cards come first.`
-            : `All ${AGENCY_SITES.length} sites in the order I list them.`}
+            : `All ${AGENCY_SITES.length} sites show in my listed order.`}
         </p>
         {active && (
           <button type="button" className={styles.reset} onClick={() => setLens(null)}>

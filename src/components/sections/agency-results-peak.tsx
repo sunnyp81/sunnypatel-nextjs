@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { PeakChart } from "@/components/ui/peak-chart";
-import { AGENCY_SITES } from "@/data/agency-results";
+import { AGENCY_SITES, AGENCY_TOTALS } from "@/data/agency-results";
 import styles from "./agency-results-explorer.module.css";
 
 const SHORT: Record<string, string> = {
@@ -15,17 +15,50 @@ const SHORT: Record<string, string> = {
   bing: "Bing clicks",
 };
 
+// Brand blue and gold first, then three supporting hues so each chart reads as its own site.
+const ACCENTS = ["#d79f1e", "#5b8aef", "#34d399", "#a78bfa", "#22d3ee", "#fb7185"];
+
+type Series = {
+  key: string;
+  measure: string;
+  before: number;
+  after: number;
+  beforeText: string;
+  afterText: string;
+  from: string;
+  to: string;
+  source: string;
+  times: string;
+};
+
 const count = (n: number) => n.toLocaleString("en-GB");
-const featured = AGENCY_SITES.filter((s) => s.lead).map((s) => ({
-  ...s,
-  lines: s.lines.filter((l) => SHORT[l.key]),
+const GA4 = ["ai", "organic"];
+
+const totals: Series[] = AGENCY_TOTALS.map((t) => ({
+  key: t.key,
+  measure: t.label,
+  before: t.before,
+  after: t.after,
+  beforeText: count(t.before),
+  afterText: count(t.after),
+  from: GA4.includes(t.key) ? "May to Oct 2024" : "Jul to Sep 2025",
+  to: GA4.includes(t.key) ? "May to Oct 2026" : "Jul to Sep 2026",
+  source: GA4.includes(t.key) ? "Google Analytics 4" : "Search Console",
+  times: "",
 }));
 
-// The same Peak card as the weekly clicks chart above, drawn for the strongest agency results.
-// Each line has two measured periods, so the chart joins two real points and nothing in between.
-export function AgencyResultsPeak() {
-  const [active, setActive] = useState(0);
-  const [picked, setPicked] = useState<Record<string, string>>({});
+const tiles = [
+  { name: "All 16 sites together", lead: "ai", series: totals, note: "The totals cover the sites where the measure grew. A few sites use shorter windows." },
+  ...AGENCY_SITES.filter((s) => s.lead).map((s) => ({
+    name: s.sector,
+    lead: s.lead,
+    series: s.lines.filter((l) => SHORT[l.key]) as Series[],
+    note: "The numbers are rounded.",
+  })),
+];
+
+function PeakTile({ name, lead, series, note, accent }: { name: string; lead: string; series: Series[]; note: string; accent: string }) {
+  const [key, setKey] = useState(lead);
   const ref = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState<number | null>(null);
 
@@ -39,49 +72,20 @@ export function AgencyResultsPeak() {
     return () => ro.disconnect();
   }, []);
 
-  const site = featured[active];
-  const key = picked[site.sector] ?? site.lead;
-  const line = site.lines.find((l) => l.key === key) ?? site.lines[0];
-  const periods = site.lines.map((l) => SHORT[l.key]);
+  const line = series.find((l) => l.key === key) ?? series[0];
 
   return (
-    <div className={styles.peak}>
-      <div className={styles.peakPick}>
-        <h3 className={styles.heading}>The biggest wins on a chart</h3>
-        <p className={styles.help}>Pick a site to draw its line. Change the measure on the chart.</p>
-        <ul className={styles.peakList}>
-          {featured.map((s, i) => {
-            const lead = s.lines.find((l) => l.key === (picked[s.sector] ?? s.lead)) ?? s.lines[0];
-            const selected = i === active;
-            return (
-              <li key={s.sector}>
-                <button type="button" className={styles.peakSite} aria-pressed={selected} onClick={() => setActive(i)}>
-                  <span className={styles.peakSiteHead}>
-                    <span className={styles.peakSector}>{s.sector}</span>
-                    <span className={styles.peakShow}>{selected ? "Showing" : "Show"}</span>
-                  </span>
-                  <span className={styles.peakValue}>
-                    <span className={styles.from}>{lead.beforeText}</span>
-                    <span className={styles.to}> to </span>
-                    <span className={styles.after}>{lead.afterText}</span>
-                  </span>
-                  <span className={styles.peakMeasure}>
-                    {lead.measure}
-                    {lead.times ? `: ${lead.times} times the starting number` : ""}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-
+    <li className={styles.peakTile}>
       <figure className={styles.peakFigure}>
+        <h4 className={styles.peakName}>
+          <span className={styles.peakDot} style={{ background: accent }} aria-hidden="true" />
+          {name}
+        </h4>
         <div ref={ref} className={styles.peakFrame}>
           {width ? (
             <PeakChart
               width={width}
-              accent="#5b8aef"
+              accent={accent}
               data={[line.before, line.after]}
               labels={[line.from, line.to]}
               value={line.after}
@@ -90,13 +94,13 @@ export function AgencyResultsPeak() {
               caption={`Up from ${line.beforeText} in ${line.from}`}
               trend="up"
               updatedText={line.source}
-              periods={periods}
+              periods={series.map((l) => SHORT[l.key])}
               period={SHORT[line.key]}
               onPeriodChange={(p) => {
-                const next = site.lines.find((l) => SHORT[l.key] === p);
-                if (next) setPicked((prev) => ({ ...prev, [site.sector]: next.key }));
+                const next = series.find((l) => SHORT[l.key] === p);
+                if (next) setKey(next.key);
               }}
-              periodLabel="Measure"
+              periodLabel={`Measure for ${name}`}
               anchor="last"
               zeroBased
               axisLabels={[line.from, line.to]}
@@ -110,9 +114,26 @@ export function AgencyResultsPeak() {
           )}
         </div>
         <figcaption className={styles.peakCaption}>
-          {site.sector}. {line.measure}: {line.beforeText} in {line.from} to {line.afterText} in {line.to}. The line joins two measured periods. The numbers are rounded.
+          {line.measure}: {line.beforeText} in {line.from} to {line.afterText} in {line.to}.
+          {line.times ? ` That is ${line.times} times the starting number.` : ""} The line joins two measured periods. {note}
         </figcaption>
       </figure>
+    </li>
+  );
+}
+
+// The same Peak card as the weekly clicks chart above, one per result, each in its own colour.
+// Every line has two measured periods, so each chart joins two real points and nothing in between.
+export function AgencyResultsPeak() {
+  return (
+    <div className={styles.peak}>
+      <h3 className={styles.heading}>The biggest wins on a chart</h3>
+      <p className={styles.help}>Each chart draws one result. Use the switch on a chart to change the measure.</p>
+      <ul className={styles.peakGrid}>
+        {tiles.map((t, i) => (
+          <PeakTile key={t.name} {...t} accent={ACCENTS[i % ACCENTS.length]} />
+        ))}
+      </ul>
     </div>
   );
 }

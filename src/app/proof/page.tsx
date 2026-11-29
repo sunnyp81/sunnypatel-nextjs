@@ -4,8 +4,24 @@ import { buildMetadata } from "@/lib/metadata";
 import proof from "@/data/proof.json";
 import { ProofWeeklyPeak } from "@/components/sections/proof-weekly-peak";
 import iterations from "@/data/proof-iterations.json";
-import { AGENCY_RESULTS_PULLED } from "@/data/agency-results";
+import { AGENCY_RESULTS_PULLED, AGENCY_SITES } from "@/data/agency-results";
+import { AGENCY_ROLE } from "@/data/agency-role";
 import { AgencyResultsExplorer } from "@/components/sections/agency-results-explorer";
+import { Navbar } from "@/components/sections/navbar";
+import { Footer } from "@/components/sections/footer";
+import { Breadcrumb } from "@/components/breadcrumb";
+import { breadcrumbSchema, schemaGraph } from "@/lib/schema";
+
+// The role record and the results data must agree, or the build stops.
+if (AGENCY_SITES.length !== AGENCY_ROLE.sites) throw new Error("agency-role.ts and agency-results.ts disagree on the number of sites");
+
+const SITE_URL = "https://sunnypatel.co.uk";
+const PAGE_SCHEMA = schemaGraph(
+  breadcrumbSchema([
+    { name: "Home", url: `${SITE_URL}/` },
+    { name: "Proof", url: `${SITE_URL}/proof/` },
+  ])
+);
 
 export const metadata = buildMetadata({
   title: "Proof: My Live SEO Numbers | Sunny Patel",
@@ -43,12 +59,19 @@ export default function ProofPage() {
   });
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-16 sm:px-6 md:py-24">
-      <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-brand">
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: PAGE_SCHEMA }} />
+      <main className="relative min-h-screen bg-background">
+        <Navbar />
+        <div id="main-content" tabIndex={-1} />
+        <div className="relative pb-16 pt-32">
+          <div className="mx-auto max-w-3xl px-6">
+      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Proof" }]} />
+      <p className="mb-3 mt-4 text-xs font-semibold uppercase tracking-widest text-brand-ink">
         Radical transparency
       </p>
       <h1
-        className="mb-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl"
+        className="mb-4 text-3xl font-bold tracking-tight text-foreground md:text-5xl"
         style={{ fontFamily: "var(--font-heading)", letterSpacing: "-0.03em" }}
       >
         Most consultants show you logos. Here are my live numbers.
@@ -62,7 +85,7 @@ export default function ProofPage() {
           Client work I led at an agency, 2024 to 2026
         </h2>
         <p className="mb-5 text-sm leading-relaxed text-muted-foreground">
-          I led SEO for 16 client sites at a UK agency with a team from May 2024 to October 2026. The clients stay unnamed. Numbers come from each site&apos;s Google Analytics 4, Search Console and Bing Webmaster Tools data pulled on{" "}
+          I led SEO for {AGENCY_ROLE.sites} client sites at a UK agency with a team. The results run from {AGENCY_ROLE.measuredFrom} to {AGENCY_ROLE.measuredTo}. The clients stay unnamed. Numbers come from each site&apos;s Google Analytics 4, Search Console and Bing Webmaster Tools data pulled on{" "}
           {new Date(`${AGENCY_RESULTS_PULLED}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}.
         </p>
         <p className="mb-8 text-sm leading-relaxed text-muted-foreground">
@@ -178,6 +201,20 @@ export default function ProofPage() {
         ))}
       </div>
 
+      <h2 className="mb-4 text-xl font-bold text-foreground" style={{ fontFamily: "var(--font-heading)" }}>
+        Check these numbers against my other pages
+      </h2>
+      <div className="mb-12 grid gap-4 sm:grid-cols-2">
+        <Link href="/facts/#results" className="block rounded-2xl border border-border p-5 transition-colors hover:border-brand/40">
+          <p className="font-semibold text-foreground">Facts</p>
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">The Facts page lists each total on this page as a numbered fact with its source. It is the page to quote.</p>
+        </Link>
+        <Link href="/about/#experience" className="block rounded-2xl border border-border p-5 transition-colors hover:border-brand/40">
+          <p className="font-semibold text-foreground">About</p>
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">The About page covers my background, the agency role behind these results and how I work.</p>
+        </Link>
+      </div>
+
       <div className="rounded-2xl border border-brand/25 bg-gradient-to-br from-brand/[0.08] to-brand-deep/[0.04] p-6 md:p-8">
         <h2 className="mb-3 text-xl font-bold text-foreground" style={{ fontFamily: "var(--font-heading)" }}>
           Want this level of honesty on your SEO?
@@ -207,6 +244,10 @@ export default function ProofPage() {
           </Link>
         </div>
       </div>
-    </main>
+          </div>
+        </div>
+        <Footer />
+      </main>
+    </>
   );
 }

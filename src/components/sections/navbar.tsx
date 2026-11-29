@@ -11,6 +11,7 @@ import { ThemeToggle } from "@/components/theme/theme-toggle";
 const primaryLinks = [
   { href: "/services/", label: "Services" },
   { href: "/about/", label: "About" },
+  { href: "/proof/", label: "Proof" },
   { href: "/portfolio/", label: "Portfolio" },
   { href: "/blog/", label: "Blog" },
 ];

@@ -1,23 +1,25 @@
 "use client";
 
 import { motion } from "motion/react";
+import Link from "next/link";
 import { Briefcase, Code2 } from "lucide-react";
+import { AGENCY_ROLE } from "@/data/agency-role";
 
 const entries = [
   {
     icon: <Briefcase className="h-4 w-4" />,
-    period: "From Mar 2024",
-    role: "SEO Growth Manager",
+    period: AGENCY_ROLE.employedShort,
+    role: AGENCY_ROLE.title,
     company: "Figment Agency",
     description:
-      "Agency-side SEO across 15 client accounts in a range of industries.",
+      `Agency-side SEO with a team across ${AGENCY_ROLE.sites} client sites in a range of industries.`,
     color: "var(--brand-ink)",
     border: "border-brand/20",
     bg: "bg-brand/10",
   },
   {
     icon: <Code2 className="h-4 w-4" />,
-    period: "2012 – Present",
+    period: "2012 to present",
     role: "SEO / AI Specialist",
     company: "Independent",
     description:
@@ -30,7 +32,7 @@ const entries = [
 
 export function AboutTimeline() {
   return (
-    <section className="relative py-24 md:py-32">
+    <section id="experience" className="relative scroll-mt-28 py-24 md:py-32">
       {/* Background accent */}
       <div
         className="pointer-events-none absolute inset-0"
@@ -123,6 +125,18 @@ export function AboutTimeline() {
             ))}
           </div>
         </div>
+
+        <p className="mx-auto mt-12 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
+          Client results and my own live numbers are on the{" "}
+          <Link href="/proof/" className="font-semibold text-brand-ink underline-offset-4 hover:underline">
+            Proof page
+          </Link>
+          . Key facts about me are listed with their sources on the{" "}
+          <Link href="/facts/" className="font-semibold text-brand-ink underline-offset-4 hover:underline">
+            Facts page
+          </Link>
+          .
+        </p>
       </div>
     </section>
   );

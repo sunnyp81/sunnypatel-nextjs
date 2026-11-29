@@ -2,7 +2,9 @@
 // To change a fact: edit it here, update the source page if needed, and set FACTS_LAST_CHECKED
 // to the date you re-read the source. Leave a fact out when two pages disagree on it.
 
-export const FACTS_LAST_CHECKED = "2026-10-22";
+import { AGENCY_ROLE } from "./agency-role";
+
+export const FACTS_LAST_CHECKED = "2026-11-29";
 
 export type Fact = {
   id: string;
@@ -150,9 +152,16 @@ export const FACT_GROUPS: FactGroup[] = [
       {
         id: "F24",
         label: "Agency client work",
-        value: "Led SEO for 16 client sites at a UK agency with a team from May 2024 to October 2026",
+        value: `Led SEO for ${AGENCY_ROLE.sites} client sites at a UK agency with a team. Results measured from ${AGENCY_ROLE.measuredFrom} to ${AGENCY_ROLE.measuredTo}`,
         source: "/proof/#agency-results",
         sourceLabel: "Proof",
+      },
+      {
+        id: "F33",
+        label: "Agency role",
+        value: `${AGENCY_ROLE.title} at a UK agency from ${AGENCY_ROLE.employedFrom} to ${AGENCY_ROLE.employedTo}`,
+        source: "/about/#experience",
+        sourceLabel: "About",
       },
       {
         id: "F25",

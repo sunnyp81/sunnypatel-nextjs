@@ -1,0 +1,475 @@
+/* Agency results explorer: before and after drawn as one neon tube, blue start to gold finish. */
+
+.help {
+  margin: 0 0 0.75rem;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+
+.totals {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .totals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.total {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 1.1rem 1.15rem 1.15rem;
+  text-align: left;
+  border-radius: 12px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface-1);
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s, box-shadow 0.25s;
+}
+
+/* Selected state: the label bends from the brand, blue in at top left and gold out at bottom right. */
+.total::before,
+.total::after {
+  content: "";
+  position: absolute;
+  width: 34%;
+  height: 18px;
+  border-style: solid;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+.total::before {
+  left: -1px;
+  top: -1px;
+  border-color: var(--brand-ink);
+  border-width: 2px 0 0 2px;
+  border-radius: 12px 0 0 0;
+}
+
+.total::after {
+  right: -1px;
+  bottom: -1px;
+  border-color: var(--gold-ink);
+  border-width: 0 2px 2px 0;
+  border-radius: 0 0 12px 0;
+}
+
+:global(.dark) .total::before {
+  filter: drop-shadow(0 0 3px var(--brand-ink)) drop-shadow(0 0 8px color-mix(in srgb, var(--brand-ink) 60%, transparent));
+}
+
+:global(.dark) .total::after {
+  filter: drop-shadow(0 0 3px var(--gold-ink)) drop-shadow(0 0 8px color-mix(in srgb, var(--gold-ink) 60%, transparent));
+}
+
+.total:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--brand-ink) 45%, transparent);
+  box-shadow: 0 14px 30px -16px color-mix(in srgb, var(--brand-ink) 55%, transparent);
+}
+
+.total:focus-visible,
+.reset:focus-visible {
+  outline: 2px solid var(--brand-ink);
+  outline-offset: 3px;
+}
+
+.total[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--brand-wash);
+}
+
+.total[aria-pressed="true"]::before,
+.total[aria-pressed="true"]::after {
+  opacity: 1;
+}
+
+.totalValue {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 5.6vw, 27px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.from {
+  color: var(--brand-ink);
+}
+
+.to {
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+
+.after {
+  color: var(--gold-ink);
+}
+
+.totalLabel {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--foreground);
+}
+
+.totalWindow {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  min-height: 44px;
+  margin: 1rem 0 0.25rem;
+}
+
+.status {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.reset {
+  padding: 0.5rem 0.85rem;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--brand-ink);
+  border: 1px solid color-mix(in srgb, var(--brand-ink) 45%, transparent);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.reset:hover {
+  background: var(--brand-wash);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  margin: 0 0 2rem;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+
+.keyBefore,
+.keyAfter {
+  display: inline-block;
+  width: 22px;
+  height: 4px;
+  border-radius: 4px;
+}
+
+.keyBefore {
+  background: var(--brand-ink);
+}
+
+.keyAfter {
+  margin-left: 0.6rem;
+  background: var(--gold-ink);
+}
+
+.heading {
+  margin: 0 0 0.5rem;
+  scroll-margin-top: 7rem;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.intro {
+  margin: 0 0 1.25rem;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+}
+
+.sites {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .sites {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.site {
+  min-width: 0;
+}
+
+.shell {
+  height: 100%;
+}
+
+.card {
+  height: 100%;
+  padding: 1.1rem 1.1rem 1.2rem;
+  border-radius: 12px;
+  border: 1px solid var(--hairline);
+  background: var(--surface-1);
+}
+
+.site[data-off] .card {
+  border-style: dashed;
+  border-color: var(--hairline-strong);
+}
+
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.sector {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--foreground);
+}
+
+.tally {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--brand-ink);
+}
+
+.absent {
+  margin: 0 0 0.9rem;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
+
+.lines {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0 -0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.line {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: background-color 0.25s, border-color 0.25s;
+}
+
+.line[data-on] {
+  background: var(--brand-wash);
+  border-color: color-mix(in srgb, var(--brand-ink) 40%, transparent);
+}
+
+.measure {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--muted-foreground);
+}
+
+.line[data-on] .measure {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.value {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The tube: full length is the latest number, the blue start is the share it began at. */
+.track {
+  position: relative;
+  display: block;
+  height: 5px;
+  margin: 0.25rem 0 0.15rem;
+  border-radius: 5px;
+  background: var(--hairline-strong);
+}
+
+.tube,
+.start {
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+}
+
+.tube {
+  background: var(--gold-ink);
+  clip-path: inset(0 0 0 0 round 5px);
+  transition: clip-path 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:global(.dark) .track {
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--gold-ink) 45%, transparent));
+}
+
+.start {
+  right: auto;
+  width: var(--from);
+  background: var(--brand-ink);
+  box-shadow: 2px 0 0 0 var(--surface-1);
+}
+
+.site[data-wait] .tube {
+  clip-path: inset(0 calc(100% - var(--from)) 0 0 round 5px);
+}
+
+.window {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+
+.note {
+  margin: 0.9rem 0 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--hairline);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .total,
+  .tube,
+  .line {
+    transition: none;
+  }
+  .total:hover {
+    transform: none;
+  }
+}
+
+/* Peak chart gallery for the strongest results. */
+.peak {
+  margin: 0 0 2.75rem;
+}
+
+.peakGrid {
+  display: grid;
+  gap: 2.25rem 1.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 700px) {
+  .peakGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.peakTile {
+  min-width: 0;
+}
+
+.peakFigure {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.peakName {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--foreground);
+}
+
+.peakDot {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.peakFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 540 / 696;
+}
+
+.peakChart {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.peakHold {
+  position: absolute;
+  inset: 0;
+  border-radius: 10% / 8%;
+  background: #04070d;
+}
+
+.peakCaption {
+  margin-top: 0.75rem;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.times {
+  margin-left: 0.6rem;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--gold-ink);
+}
+
+.method {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}

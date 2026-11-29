@@ -4,7 +4,7 @@ import { buildMetadata } from "@/lib/metadata";
 import proof from "@/data/proof.json";
 import { ProofWeeklyPeak } from "@/components/sections/proof-weekly-peak";
 import iterations from "@/data/proof-iterations.json";
-import { AGENCY_EXAMPLES, AGENCY_RESULTS_PULLED, AGENCY_TOTALS } from "@/data/agency-results";
+import { AGENCY_RESULTS_PULLED, AGENCY_SITES, AGENCY_TOTALS } from "@/data/agency-results";
 
 export const metadata = buildMetadata({
   title: "Proof: My Live SEO Numbers | Sunny Patel",
@@ -146,10 +146,10 @@ export default function ProofPage() {
           Client work I led at an agency, 2024 to 2026
         </h2>
         <p className="mb-5 text-sm leading-relaxed text-muted-foreground">
-          I led SEO for 16 client sites at a UK agency with a team from May 2024 to October 2026. The clients stay unnamed. Numbers come from each site&apos;s Google Analytics 4 and Search Console data pulled on{" "}
+          I led SEO for 16 client sites at a UK agency with a team from May 2024 to October 2026. The clients stay unnamed. Numbers come from each site&apos;s Google Analytics 4, Search Console and Bing Webmaster Tools data pulled on{" "}
           {new Date(`${AGENCY_RESULTS_PULLED}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}.
         </p>
-        <div className="mb-5 grid gap-4 sm:grid-cols-3">
+        <div className="mb-5 grid gap-4 sm:grid-cols-2">
           {AGENCY_TOTALS.map((t) => (
             <div key={t.label} className="rounded-2xl border border-border p-5">
               <div className="text-2xl font-bold text-brand" style={{ fontFamily: "var(--font-heading)" }}>
@@ -161,17 +161,30 @@ export default function ProofPage() {
           ))}
         </div>
         <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
-          Each total adds up only the sites where that measure grew. Each card shows the number of sites. Several sites fell on clicks or organic visits over the same period. These totals do not claim that every client grew. AI assistant visits started near zero in 2024. The cards show counts instead of a percentage. A few sites have shorter windows because tracking started later or the contract ended.
+          Each total adds up only the sites where that measure grew. Each card shows the number of sites. Several sites fell on clicks or organic visits over the same period. These totals do not claim that every client grew. AI assistant visits started near zero in 2024. The cards show counts instead of a percentage. A few sites have shorter windows because tracking started later or the contract ended. All 16 sites gained AI assistant visits. 14 of 16 grew on at least one Google or Bing search measure, 13 on Google alone.
         </p>
-        <div className="space-y-4">
-          {AGENCY_EXAMPLES.map((ex) => (
-            <div key={ex.sector} className="rounded-2xl border border-border p-5">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-brand">{ex.sector}</p>
-              <ul className="space-y-1 text-sm leading-relaxed text-foreground">
-                {ex.lines.map((line) => (
-                  <li key={line}>{line}</li>
+        <h3 id="agency-results-sites" className="mb-2 scroll-mt-28 text-base font-bold text-foreground" style={{ fontFamily: "var(--font-heading)" }}>
+          All 16 sites, one by one
+        </h3>
+        <p className="mb-5 text-sm leading-relaxed text-muted-foreground">
+          Each card lists only the measures that rose by 5% or more on that site. Per-site numbers are rounded. All website visits include paid, social and direct traffic. SEO does not take the credit for those alone. Page one counts include many low-volume search terms. Clicks are the stronger evidence.
+        </p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {AGENCY_SITES.map((site) => (
+            <div key={site.sector} className="rounded-2xl border border-border p-5">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-brand">{site.sector}</p>
+              <ul className="space-y-2.5">
+                {site.lines.map((line) => (
+                  <li key={line.measure}>
+                    <span className="block text-xs leading-snug text-muted-foreground">{line.measure}</span>
+                    <span className="block text-sm font-semibold leading-snug text-foreground">{line.value}</span>
+                    <span className="block text-xs leading-snug text-muted-foreground">{line.window}</span>
+                  </li>
                 ))}
               </ul>
+              {site.note && (
+                <p className="mt-3 border-t border-border/60 pt-3 text-xs leading-snug text-muted-foreground">{site.note}</p>
+              )}
             </div>
           ))}
         </div>

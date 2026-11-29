@@ -58,13 +58,16 @@ export const AGENCY_TOTALS = [
 
 export type AgencySite = {
   sector: string;
-  lines: { key: string; measure: string; before: number; after: number; beforeText: string; afterText: string; window: string }[];
+  /** Measure key drawn first on the chart. Empty when the site is not on the chart. */
+  lead: string;
+  lines: { key: string; measure: string; before: number; after: number; beforeText: string; afterText: string; times: string; from: string; to: string; source: string; window: string }[];
   note: string;
 };
 
 export const AGENCY_SITES: AgencySite[] = [
   {
     "sector": "Specialist contractor",
+    "lead": "organic",
     "lines": [
       {
         "key": "ai",
@@ -73,6 +76,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 50,
         "beforeText": "0",
         "afterText": "50",
+        "times": "",
+        "from": "May to Oct 2024",
+        "to": "May to Oct 2026",
+        "source": "Google Analytics 4",
         "window": "May to October 2024 vs 2026, Google Analytics 4"
       },
       {
@@ -82,6 +89,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 7900,
         "beforeText": "1,500",
         "afterText": "7,900",
+        "times": "5.3",
+        "from": "May to Oct 2024",
+        "to": "May to Oct 2026",
+        "source": "Google Analytics 4",
         "window": "May to October 2024 vs 2026, Google Analytics 4"
       },
       {
@@ -91,6 +102,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 5400,
         "beforeText": "1,100",
         "afterText": "5,400",
+        "times": "4.8",
+        "from": "May to Oct 2024",
+        "to": "May to Oct 2026",
+        "source": "Google Analytics 4",
         "window": "May to October 2024 vs 2026, Google Analytics 4"
       },
       {
@@ -100,6 +115,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 2100,
         "beforeText": "450",
         "afterText": "2,100",
+        "times": "4.7",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -109,6 +128,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 4100,
         "beforeText": "1,300",
         "afterText": "4,100",
+        "times": "3.0",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -118,6 +141,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 2100,
         "beforeText": "820",
         "afterText": "2,100",
+        "times": "2.5",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -127,6 +154,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 404000,
         "beforeText": "241,000",
         "afterText": "404,000",
+        "times": "1.7",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -136,6 +167,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 8100,
         "beforeText": "5,300",
         "afterText": "8,100",
+        "times": "1.5",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       }
     ],
@@ -143,6 +178,7 @@ export const AGENCY_SITES: AgencySite[] = [
   },
   {
     "sector": "Sector not shown",
+    "lead": "",
     "lines": [
       {
         "key": "all",
@@ -151,6 +187,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 930,
         "beforeText": "810",
         "afterText": "930",
+        "times": "1.1",
+        "from": "Oct to Dec 2025",
+        "to": "Aug to Oct 2026",
+        "source": "Google Analytics 4",
         "window": "October to December 2025 vs August to October 2026, Google Analytics 4"
       },
       {
@@ -160,6 +200,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 720,
         "beforeText": "400",
         "afterText": "720",
+        "times": "1.8",
+        "from": "Oct to Dec 2025",
+        "to": "Aug to Oct 2026",
+        "source": "Google Analytics 4",
         "window": "October to December 2025 vs August to October 2026, Google Analytics 4"
       },
       {
@@ -169,6 +213,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 1000,
         "beforeText": "310",
         "afterText": "1,000",
+        "times": "3.4",
+        "from": "Oct to Dec 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "October to December 2025 vs July to September 2026, Search Console"
       },
       {
@@ -178,6 +226,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 800,
         "beforeText": "350",
         "afterText": "800",
+        "times": "2.3",
+        "from": "Oct to Dec 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "October to December 2025 vs July to September 2026, Search Console"
       },
       {
@@ -187,6 +239,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 240,
         "beforeText": "110",
         "afterText": "240",
+        "times": "2.2",
+        "from": "Oct to Dec 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "October to December 2025 vs July to September 2026, Search Console"
       },
       {
@@ -196,6 +252,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 31400,
         "beforeText": "14,800",
         "afterText": "31,400",
+        "times": "2.1",
+        "from": "Oct to Dec 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "October to December 2025 vs July to September 2026, Search Console"
       },
       {
@@ -205,6 +265,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 1500,
         "beforeText": "810",
         "afterText": "1,500",
+        "times": "1.9",
+        "from": "Oct to Dec 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "October to December 2025 vs July to September 2026, Search Console"
       }
     ],
@@ -212,6 +276,7 @@ export const AGENCY_SITES: AgencySite[] = [
   },
   {
     "sector": "Healthcare clinic",
+    "lead": "ai",
     "lines": [
       {
         "key": "ai",
@@ -220,6 +285,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 1000,
         "beforeText": "60",
         "afterText": "1,000",
+        "times": "",
+        "from": "May to Oct 2024",
+        "to": "May to Oct 2026",
+        "source": "Google Analytics 4",
         "window": "May to October 2024 vs 2026, Google Analytics 4"
       },
       {
@@ -229,6 +298,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 118000,
         "beforeText": "111,000",
         "afterText": "118,000",
+        "times": "1.1",
+        "from": "May to Oct 2024",
+        "to": "May to Oct 2026",
+        "source": "Google Analytics 4",
         "window": "May to October 2024 vs 2026, Google Analytics 4"
       },
       {
@@ -238,6 +311,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 19100,
         "beforeText": "15,500",
         "afterText": "19,100",
+        "times": "1.2",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -247,6 +324,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 33200,
         "beforeText": "12,900",
         "afterText": "33,200",
+        "times": "2.6",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -256,6 +337,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 16700,
         "beforeText": "6,900",
         "afterText": "16,700",
+        "times": "2.4",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -265,6 +350,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 4800000,
         "beforeText": "2.0 million",
         "afterText": "4.8 million",
+        "times": "2.4",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -274,6 +363,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 41500,
         "beforeText": "31,300",
         "afterText": "41,500",
+        "times": "1.3",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       }
     ],
@@ -281,6 +374,7 @@ export const AGENCY_SITES: AgencySite[] = [
   },
   {
     "sector": "Waste services company",
+    "lead": "page1",
     "lines": [
       {
         "key": "ai",
@@ -289,6 +383,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 410,
         "beforeText": "2",
         "afterText": "410",
+        "times": "",
+        "from": "May to Oct 2024",
+        "to": "May to Oct 2026",
+        "source": "Google Analytics 4",
         "window": "May to October 2024 vs 2026, Google Analytics 4"
       },
       {
@@ -298,6 +396,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 27400,
         "beforeText": "24,400",
         "afterText": "27,400",
+        "times": "1.1",
+        "from": "May to Oct 2024",
+        "to": "May to Oct 2026",
+        "source": "Google Analytics 4",
         "window": "May to October 2024 vs 2026, Google Analytics 4"
       },
       {
@@ -307,6 +409,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 6400,
         "beforeText": "5,900",
         "afterText": "6,400",
+        "times": "1.1",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -316,6 +422,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 8400,
         "beforeText": "5,700",
         "afterText": "8,400",
+        "times": "1.5",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -325,6 +435,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 3100,
         "beforeText": "2,400",
         "afterText": "3,100",
+        "times": "1.3",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -334,6 +448,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 20600,
         "beforeText": "18,700",
         "afterText": "20,600",
+        "times": "1.1",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -343,6 +461,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 450,
         "beforeText": "350",
         "afterText": "450",
+        "times": "1.3",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Bing Webmaster Tools",
         "window": "July to September 2025 vs 2026, Bing Webmaster Tools"
       }
     ],
@@ -350,6 +472,7 @@ export const AGENCY_SITES: AgencySite[] = [
   },
   {
     "sector": "Second site, sector not shown",
+    "lead": "",
     "lines": [
       {
         "key": "ai",
@@ -358,6 +481,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 260,
         "beforeText": "60",
         "afterText": "260",
+        "times": "",
+        "from": "Apr to Jun 2026",
+        "to": "Aug to Oct 2026",
+        "source": "Google Analytics 4",
         "window": "April to June 2026 vs August to October 2026, Google Analytics 4"
       },
       {
@@ -367,6 +494,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 9200,
         "beforeText": "5,400",
         "afterText": "9,200",
+        "times": "1.7",
+        "from": "Apr to Jun 2026",
+        "to": "Aug to Oct 2026",
+        "source": "Google Analytics 4",
         "window": "April to June 2026 vs August to October 2026, Google Analytics 4"
       },
       {
@@ -376,6 +507,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 3200,
         "beforeText": "1,600",
         "afterText": "3,200",
+        "times": "2.0",
+        "from": "Apr to Jun 2026",
+        "to": "Aug to Oct 2026",
+        "source": "Google Analytics 4",
         "window": "April to June 2026 vs August to October 2026, Google Analytics 4"
       },
       {
@@ -385,6 +520,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 1900,
         "beforeText": "1,100",
         "afterText": "1,900",
+        "times": "1.7",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -394,6 +533,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 830,
         "beforeText": "340",
         "afterText": "830",
+        "times": "2.5",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -403,6 +546,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 220,
         "beforeText": "140",
         "afterText": "220",
+        "times": "1.6",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -412,6 +559,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 100,
         "beforeText": "50",
         "afterText": "100",
+        "times": "2.0",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Bing Webmaster Tools",
         "window": "July to September 2025 vs 2026, Bing Webmaster Tools"
       }
     ],
@@ -419,6 +570,7 @@ export const AGENCY_SITES: AgencySite[] = [
   },
   {
     "sector": "Vehicle listings site",
+    "lead": "",
     "lines": [
       {
         "key": "ai",
@@ -427,6 +579,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 470,
         "beforeText": "4",
         "afterText": "470",
+        "times": "",
+        "from": "May to Oct 2024",
+        "to": "May to Oct 2026",
+        "source": "Google Analytics 4",
         "window": "May to October 2024 vs 2026, Google Analytics 4"
       },
       {
@@ -436,6 +592,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 21800,
         "beforeText": "17,700",
         "afterText": "21,800",
+        "times": "1.2",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -445,6 +605,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 5400,
         "beforeText": "4,500",
         "afterText": "5,400",
+        "times": "1.2",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -454,6 +618,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 2900000,
         "beforeText": "2.7 million",
         "afterText": "2.9 million",
+        "times": "1.1",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -463,6 +631,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 40300,
         "beforeText": "33,700",
         "afterText": "40,300",
+        "times": "1.2",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -472,6 +644,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 1600,
         "beforeText": "1,400",
         "afterText": "1,600",
+        "times": "1.1",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Bing Webmaster Tools",
         "window": "July to September 2025 vs 2026, Bing Webmaster Tools"
       }
     ],
@@ -479,6 +655,7 @@ export const AGENCY_SITES: AgencySite[] = [
   },
   {
     "sector": "Hotel",
+    "lead": "ai",
     "lines": [
       {
         "key": "ai",
@@ -487,6 +664,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 1500,
         "beforeText": "2",
         "afterText": "1,500",
+        "times": "",
+        "from": "May to Oct 2024",
+        "to": "May to Oct 2026",
+        "source": "Google Analytics 4",
         "window": "May to October 2024 vs 2026, Google Analytics 4"
       },
       {
@@ -496,6 +677,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 21200,
         "beforeText": "16,100",
         "afterText": "21,200",
+        "times": "1.3",
+        "from": "May to Oct 2024",
+        "to": "May to Oct 2026",
+        "source": "Google Analytics 4",
         "window": "May to October 2024 vs 2026, Google Analytics 4"
       },
       {
@@ -505,6 +690,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 14200,
         "beforeText": "12,700",
         "afterText": "14,200",
+        "times": "1.1",
+        "from": "May to Oct 2024",
+        "to": "May to Oct 2026",
+        "source": "Google Analytics 4",
         "window": "May to October 2024 vs 2026, Google Analytics 4"
       },
       {
@@ -514,6 +703,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 2000,
         "beforeText": "1,400",
         "afterText": "2,000",
+        "times": "1.4",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -523,6 +716,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 740,
         "beforeText": "500",
         "afterText": "740",
+        "times": "1.5",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       }
     ],
@@ -530,6 +727,7 @@ export const AGENCY_SITES: AgencySite[] = [
   },
   {
     "sector": "Financial services firm",
+    "lead": "organic",
     "lines": [
       {
         "key": "ai",
@@ -538,6 +736,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 110,
         "beforeText": "5",
         "afterText": "110",
+        "times": "",
+        "from": "May to Oct 2024",
+        "to": "May to Oct 2026",
+        "source": "Google Analytics 4",
         "window": "May to October 2024 vs 2026, Google Analytics 4"
       },
       {
@@ -547,6 +749,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 63700,
         "beforeText": "28,500",
         "afterText": "63,700",
+        "times": "2.2",
+        "from": "May to Oct 2024",
+        "to": "May to Oct 2026",
+        "source": "Google Analytics 4",
         "window": "May to October 2024 vs 2026, Google Analytics 4"
       },
       {
@@ -556,6 +762,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 20200,
         "beforeText": "10,700",
         "afterText": "20,200",
+        "times": "1.9",
+        "from": "May to Oct 2024",
+        "to": "May to Oct 2026",
+        "source": "Google Analytics 4",
         "window": "May to October 2024 vs 2026, Google Analytics 4"
       },
       {
@@ -565,6 +775,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 12900,
         "beforeText": "11,800",
         "afterText": "12,900",
+        "times": "1.1",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       }
     ],
@@ -572,6 +786,7 @@ export const AGENCY_SITES: AgencySite[] = [
   },
   {
     "sector": "Second healthcare clinic",
+    "lead": "",
     "lines": [
       {
         "key": "ai",
@@ -580,6 +795,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 530,
         "beforeText": "40",
         "afterText": "530",
+        "times": "",
+        "from": "May to Oct 2024",
+        "to": "May to Oct 2026",
+        "source": "Google Analytics 4",
         "window": "May to October 2024 vs 2026, Google Analytics 4"
       },
       {
@@ -589,6 +808,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 62500,
         "beforeText": "35,700",
         "afterText": "62,500",
+        "times": "1.7",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -598,6 +821,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 40500,
         "beforeText": "26,100",
         "afterText": "40,500",
+        "times": "1.6",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -607,6 +834,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 76700,
         "beforeText": "58,000",
         "afterText": "76,700",
+        "times": "1.3",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       }
     ],
@@ -614,6 +845,7 @@ export const AGENCY_SITES: AgencySite[] = [
   },
   {
     "sector": "Second financial services firm",
+    "lead": "",
     "lines": [
       {
         "key": "ai",
@@ -622,6 +854,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 660,
         "beforeText": "230",
         "afterText": "660",
+        "times": "",
+        "from": "May to Oct 2024",
+        "to": "May to Oct 2026",
+        "source": "Google Analytics 4",
         "window": "May to October 2024 vs 2026, Google Analytics 4"
       },
       {
@@ -631,6 +867,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 15600,
         "beforeText": "7,900",
         "afterText": "15,600",
+        "times": "2.0",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -640,6 +880,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 5100,
         "beforeText": "3,700",
         "afterText": "5,100",
+        "times": "1.4",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -649,6 +893,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 38500,
         "beforeText": "28,500",
         "afterText": "38,500",
+        "times": "1.4",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       }
     ],
@@ -656,6 +904,7 @@ export const AGENCY_SITES: AgencySite[] = [
   },
   {
     "sector": "Engineering services company",
+    "lead": "",
     "lines": [
       {
         "key": "ai",
@@ -664,6 +913,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 300,
         "beforeText": "15",
         "afterText": "300",
+        "times": "",
+        "from": "May to Oct 2024",
+        "to": "May to Oct 2026",
+        "source": "Google Analytics 4",
         "window": "May to October 2024 vs 2026, Google Analytics 4"
       },
       {
@@ -673,6 +926,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 17600,
         "beforeText": "14,500",
         "afterText": "17,600",
+        "times": "1.2",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -682,6 +939,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 4500,
         "beforeText": "4,000",
         "afterText": "4,500",
+        "times": "1.1",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -691,6 +952,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 38300,
         "beforeText": "30,800",
         "afterText": "38,300",
+        "times": "1.2",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       }
     ],
@@ -698,6 +963,7 @@ export const AGENCY_SITES: AgencySite[] = [
   },
   {
     "sector": "Property company",
+    "lead": "",
     "lines": [
       {
         "key": "ai",
@@ -706,6 +972,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 100,
         "beforeText": "8",
         "afterText": "100",
+        "times": "",
+        "from": "May to Oct 2024",
+        "to": "May to Oct 2026",
+        "source": "Google Analytics 4",
         "window": "May to October 2024 vs 2026, Google Analytics 4"
       },
       {
@@ -715,6 +985,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 2300,
         "beforeText": "2,000",
         "afterText": "2,300",
+        "times": "1.1",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       },
       {
@@ -724,6 +998,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 240,
         "beforeText": "220",
         "afterText": "240",
+        "times": "1.1",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Bing Webmaster Tools",
         "window": "July to September 2025 vs 2026, Bing Webmaster Tools"
       }
     ],
@@ -731,6 +1009,7 @@ export const AGENCY_SITES: AgencySite[] = [
   },
   {
     "sector": "Transport company",
+    "lead": "",
     "lines": [
       {
         "key": "ai",
@@ -739,6 +1018,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 260,
         "beforeText": "2",
         "afterText": "260",
+        "times": "",
+        "from": "May to Sep 2024",
+        "to": "May to Sep 2026",
+        "source": "Google Analytics 4",
         "window": "May to September 2024 vs 2026, Google Analytics 4"
       },
       {
@@ -748,6 +1031,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 27500,
         "beforeText": "13,800",
         "afterText": "27,500",
+        "times": "2.0",
+        "from": "May to Sep 2024",
+        "to": "May to Sep 2026",
+        "source": "Google Analytics 4",
         "window": "May to September 2024 vs 2026, Google Analytics 4"
       },
       {
@@ -757,6 +1044,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 14100,
         "beforeText": "10,500",
         "afterText": "14,100",
+        "times": "1.3",
+        "from": "May to Sep 2024",
+        "to": "May to Sep 2026",
+        "source": "Google Analytics 4",
         "window": "May to September 2024 vs 2026, Google Analytics 4"
       }
     ],
@@ -764,6 +1055,7 @@ export const AGENCY_SITES: AgencySite[] = [
   },
   {
     "sector": "Third healthcare clinic",
+    "lead": "",
     "lines": [
       {
         "key": "ai",
@@ -772,6 +1064,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 230,
         "beforeText": "7",
         "afterText": "230",
+        "times": "",
+        "from": "May to Oct 2024",
+        "to": "May to Oct 2026",
+        "source": "Google Analytics 4",
         "window": "May to October 2024 vs 2026, Google Analytics 4"
       },
       {
@@ -781,6 +1077,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 10500,
         "beforeText": "9,500",
         "afterText": "10,500",
+        "times": "1.1",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Search Console",
         "window": "July to September 2025 vs 2026, Search Console"
       }
     ],
@@ -788,6 +1088,7 @@ export const AGENCY_SITES: AgencySite[] = [
   },
   {
     "sector": "Third financial services firm",
+    "lead": "",
     "lines": [
       {
         "key": "ai",
@@ -796,6 +1097,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 120,
         "beforeText": "14",
         "afterText": "120",
+        "times": "",
+        "from": "May to Oct 2024",
+        "to": "May to Oct 2026",
+        "source": "Google Analytics 4",
         "window": "May to October 2024 vs 2026, Google Analytics 4"
       },
       {
@@ -805,6 +1110,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 170,
         "beforeText": "130",
         "afterText": "170",
+        "times": "1.3",
+        "from": "Jul to Sep 2025",
+        "to": "Jul to Sep 2026",
+        "source": "Bing Webmaster Tools",
         "window": "July to September 2025 vs 2026, Bing Webmaster Tools"
       }
     ],
@@ -812,6 +1121,7 @@ export const AGENCY_SITES: AgencySite[] = [
   },
   {
     "sector": "Security company",
+    "lead": "",
     "lines": [
       {
         "key": "ai",
@@ -820,6 +1130,10 @@ export const AGENCY_SITES: AgencySite[] = [
         "after": 260,
         "beforeText": "40",
         "afterText": "260",
+        "times": "",
+        "from": "May to Oct 2024",
+        "to": "May to Oct 2026",
+        "source": "Google Analytics 4",
         "window": "May to October 2024 vs 2026, Google Analytics 4"
       }
     ],

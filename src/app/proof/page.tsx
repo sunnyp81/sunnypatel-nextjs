@@ -150,8 +150,9 @@ export default function ProofPage() {
           I led SEO for 16 client sites at a UK agency with a team from May 2024 to October 2026. The clients stay unnamed. Numbers come from each site&apos;s Google Analytics 4, Search Console and Bing Webmaster Tools data pulled on{" "}
           {new Date(`${AGENCY_RESULTS_PULLED}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}.
         </p>
-        <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
-          Each total adds up only the sites where that measure grew. Each card shows the number of sites. Several sites fell on clicks or organic visits over the same period. These totals do not claim that every client grew. AI assistant visits started near zero in 2024. The cards show counts instead of a percentage. A few sites have shorter windows because tracking started later or the contract ended. All 16 sites gained AI assistant visits. 14 of 16 grew on at least one Google or Bing search measure. 13 grew on Google alone.
+        <p className="mb-8 text-sm leading-relaxed text-muted-foreground">
+          All 16 sites gained AI assistant visits. 14 of 16 grew on at least one Google or Bing search measure. 13 grew on Google alone. The page shows the measures that grew.{" "}
+          <a href="#agency-results-method" className="text-brand hover:underline">The method and the limits</a> sit under the cards.
         </p>
         <AgencyResultsExplorer />
       </section>

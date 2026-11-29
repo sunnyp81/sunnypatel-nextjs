@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { GlowCard } from "@/components/ui/glow-card";
 import { AGENCY_SITES, AGENCY_TOTALS, type AgencySite } from "@/data/agency-results";
+import { AgencyResultsPeak } from "./agency-results-peak";
 import styles from "./agency-results-explorer.module.css";
 
 const count = (n: number) => n.toLocaleString("en-GB");
@@ -53,6 +54,9 @@ export function AgencyResultsExplorer() {
 
   return (
     <div ref={root}>
+      <AgencyResultsPeak />
+
+      <h3 className={styles.heading}>The totals across all 16 sites</h3>
       <p id="agency-lens-help" className={styles.help}>
         Pick a measure to bring the sites where it grew to the top.
       </p>
@@ -100,7 +104,7 @@ export function AgencyResultsExplorer() {
         All 16 sites, one by one
       </h3>
       <p className={styles.intro}>
-        Each card lists only the measures that rose by 5% or more on that site. Per-site numbers are rounded to the nearest ten, hundred or thousand. All website visits include paid, social and direct traffic. SEO does not take the credit for those alone. Page one counts include many low-volume search terms. Clicks are the stronger evidence.
+        Each card lists every measure that rose by 5% or more on that site.
       </p>
 
       <ul className={styles.sites}>
@@ -125,6 +129,7 @@ export function AgencyResultsExplorer() {
                           <span className={styles.from}>{line.beforeText}</span>
                           <span className={styles.to}> to </span>
                           <span className={styles.after}>{line.afterText}</span>
+                          {line.times && <span className={styles.times}>{line.times} times</span>}
                         </span>
                         <span className={styles.track} aria-hidden="true" style={{ "--from": share(line.before, line.after) } as React.CSSProperties}>
                           <span className={styles.tube} />
@@ -140,6 +145,19 @@ export function AgencyResultsExplorer() {
             </li>
           );
         })}
+      </ul>
+
+      <h3 id="agency-results-method" className={styles.heading} style={{ marginTop: "2.25rem" }}>
+        How to read these numbers
+      </h3>
+      <ul className={styles.method}>
+        <li>Each total adds up only the sites where that measure grew. Each total shows the number of sites.</li>
+        <li>Several sites fell on clicks or organic visits over the same period. Those cards say so.</li>
+        <li>AI assistant visits started near zero in 2024. The page shows counts instead of a percentage.</li>
+        <li>A few sites have shorter windows because tracking started later or the contract ended.</li>
+        <li>Per-site numbers are rounded to the nearest ten, hundred or thousand. The times figure uses the exact numbers.</li>
+        <li>All website visits include paid, social and direct traffic. SEO does not take the credit for those alone.</li>
+        <li>Page one counts include many low-volume search terms. Clicks are the stronger evidence.</li>
       </ul>
     </div>
   );

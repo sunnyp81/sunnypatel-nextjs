@@ -378,3 +378,150 @@
     transform: none;
   }
 }
+
+/* Peak chart picker for the strongest results. */
+.peak {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  margin: 0 0 2.75rem;
+}
+
+@media (min-width: 768px) {
+  .peak {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 1.75rem;
+  }
+}
+
+.peakPick {
+  min-width: 0;
+}
+
+.peakList {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.peakSite {
+  display: block;
+  width: 100%;
+  padding: 0.8rem 0.95rem 0.85rem;
+  text-align: left;
+  border-radius: 12px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface-1);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.peakSite:hover {
+  border-color: color-mix(in srgb, var(--brand-ink) 45%, transparent);
+}
+
+.peakSite:focus-visible {
+  outline: 2px solid var(--brand-ink);
+  outline-offset: 3px;
+}
+
+.peakSite[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--brand-ink) 55%, transparent);
+  background: var(--brand-wash);
+}
+
+.peakSiteHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.peakSector {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.peakShow {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+
+.peakSite[aria-pressed="true"] .peakShow {
+  color: var(--brand-ink);
+}
+
+.peakValue {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.peakMeasure {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+
+.peakFigure {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.peakFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 540 / 696;
+}
+
+.peakChart {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.peakHold {
+  position: absolute;
+  inset: 0;
+  border-radius: 10% / 8%;
+  background: #04070d;
+}
+
+.peakCaption {
+  margin-top: 0.75rem;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.times {
+  margin-left: 0.6rem;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--gold-ink);
+}
+
+.method {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}

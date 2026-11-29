@@ -54,9 +54,45 @@ export default function ProofPage() {
         Most consultants show you logos. Here are my live numbers.
       </h1>
       <p className="mb-12 max-w-2xl text-base leading-relaxed text-muted-foreground">
-        Everything below comes straight from my own Google Search Console via the API, last updated {updated}. Small site, real data, nothing cherry-picked: you can watch it grow (or not) over time. If I can do this for my own site, imagine what I would do with yours.
+        Client results from 16 sites come first. My own site&apos;s live Search Console data follows them.
       </p>
 
+      <section id="agency-results" aria-labelledby="agency-results-title" className="mb-12 scroll-mt-28">
+        <h2 id="agency-results-title" className="mb-4 text-xl font-bold text-foreground" style={{ fontFamily: "var(--font-heading)" }}>
+          Client work I led at an agency, 2024 to 2026
+        </h2>
+        <p className="mb-5 text-sm leading-relaxed text-muted-foreground">
+          I led SEO for 16 client sites at a UK agency with a team from May 2024 to October 2026. The clients stay unnamed. Numbers come from each site&apos;s Google Analytics 4, Search Console and Bing Webmaster Tools data pulled on{" "}
+          {new Date(`${AGENCY_RESULTS_PULLED}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}.
+        </p>
+        <p className="mb-8 text-sm leading-relaxed text-muted-foreground">
+          All 16 sites gained AI assistant visits. 14 of 16 grew on at least one Google or Bing search measure. 13 grew on Google alone. The page shows the measures that grew.{" "}
+          <a href="#agency-results-method" className="text-brand hover:underline">The method and the limits</a> sit under the cards.
+        </p>
+        <AgencyResultsExplorer />
+      </section>
+
+      <h2 className="mb-4 text-xl font-bold text-foreground" style={{ fontFamily: "var(--font-heading)" }}>
+        Live portfolio data you can cite
+      </h2>
+      <p className="mb-5 text-sm text-muted-foreground">
+        Each one has its own link, a method, a licence and files to download. All of it comes from sites I own.
+      </p>
+      <div className="mb-12 space-y-4">
+        {LIVE_DATA.map((item) => (
+          <Link key={item.href} href={item.href} className="block rounded-2xl border border-border p-5 transition-colors hover:border-brand/40">
+            <p className="font-semibold text-foreground">{item.title}</p>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+          </Link>
+        ))}
+      </div>
+
+      <h2 id="own-site" className="mb-4 scroll-mt-28 text-xl font-bold text-foreground" style={{ fontFamily: "var(--font-heading)" }}>
+        My own site, live from Search Console
+      </h2>
+      <p className="mb-5 text-sm text-muted-foreground">
+        These numbers come straight from my own Google Search Console via the API, last updated {updated}.
+      </p>
       <div className="mb-12 grid gap-4 sm:grid-cols-3">
         {[
           {
@@ -139,36 +175,6 @@ export default function ProofPage() {
               Prediction: {it.prediction}
             </p>
           </div>
-        ))}
-      </div>
-
-      <section id="agency-results" aria-labelledby="agency-results-title" className="mb-12 scroll-mt-28">
-        <h2 id="agency-results-title" className="mb-4 text-xl font-bold text-foreground" style={{ fontFamily: "var(--font-heading)" }}>
-          Client work I led at an agency, 2024 to 2026
-        </h2>
-        <p className="mb-5 text-sm leading-relaxed text-muted-foreground">
-          I led SEO for 16 client sites at a UK agency with a team from May 2024 to October 2026. The clients stay unnamed. Numbers come from each site&apos;s Google Analytics 4, Search Console and Bing Webmaster Tools data pulled on{" "}
-          {new Date(`${AGENCY_RESULTS_PULLED}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}.
-        </p>
-        <p className="mb-8 text-sm leading-relaxed text-muted-foreground">
-          All 16 sites gained AI assistant visits. 14 of 16 grew on at least one Google or Bing search measure. 13 grew on Google alone. The page shows the measures that grew.{" "}
-          <a href="#agency-results-method" className="text-brand hover:underline">The method and the limits</a> sit under the cards.
-        </p>
-        <AgencyResultsExplorer />
-      </section>
-
-      <h2 className="mb-4 text-xl font-bold text-foreground" style={{ fontFamily: "var(--font-heading)" }}>
-        Live portfolio data you can cite
-      </h2>
-      <p className="mb-5 text-sm text-muted-foreground">
-        Each one has its own link, a method, a licence and files to download. All of it comes from sites I own.
-      </p>
-      <div className="mb-12 space-y-4">
-        {LIVE_DATA.map((item) => (
-          <Link key={item.href} href={item.href} className="block rounded-2xl border border-border p-5 transition-colors hover:border-brand/40">
-            <p className="font-semibold text-foreground">{item.title}</p>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-          </Link>
         ))}
       </div>
 

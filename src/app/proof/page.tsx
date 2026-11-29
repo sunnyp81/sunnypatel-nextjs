@@ -78,8 +78,18 @@ export default function ProofPage() {
         Most consultants show you logos. Here are my live numbers.
       </h1>
       <p className="mb-12 max-w-2xl text-base leading-relaxed text-muted-foreground">
-        Client results from 16 sites come first. My own site&apos;s live Search Console data follows them.
+        Six sites I own and run come first. Client results from 16 sites follow. This site&apos;s own live Search Console data sits at the bottom.
       </p>
+
+      <section id="own-sites" aria-labelledby="own-sites-title" className="mb-12 scroll-mt-28">
+        <h2 id="own-sites-title" className="mb-4 text-xl font-bold text-foreground" style={{ fontFamily: "var(--font-heading)" }}>
+          Sites I own and run, month by month
+        </h2>
+        <p className="mb-2 text-sm leading-relaxed text-muted-foreground">
+          Six sites I built and run. Each chart shows Google clicks per month from Search Console. Every point is a measured month. The site names stay private.
+        </p>
+        <PortfolioCharts />
+      </section>
 
       <section id="agency-results" aria-labelledby="agency-results-title" className="mb-12 scroll-mt-28">
         <h2 id="agency-results-title" className="mb-4 text-xl font-bold text-foreground" style={{ fontFamily: "var(--font-heading)" }}>
@@ -94,16 +104,6 @@ export default function ProofPage() {
           <a href="#agency-results-method" className="text-brand hover:underline">The method and the limits</a> sit under the cards.
         </p>
         <AgencyResultsExplorer />
-      </section>
-
-      <section id="own-sites" aria-labelledby="own-sites-title" className="mb-12 scroll-mt-28">
-        <h2 id="own-sites-title" className="mb-4 text-xl font-bold text-foreground" style={{ fontFamily: "var(--font-heading)" }}>
-          Sites I own and run, month by month
-        </h2>
-        <p className="mb-2 text-sm leading-relaxed text-muted-foreground">
-          Six sites I built and run. Each chart shows Google clicks per month from Search Console. Every point is a measured month. The site names stay private.
-        </p>
-        <PortfolioCharts />
       </section>
 
       <h2 className="mb-4 text-xl font-bold text-foreground" style={{ fontFamily: "var(--font-heading)" }}>

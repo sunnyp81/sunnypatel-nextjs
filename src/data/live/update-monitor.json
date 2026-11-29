@@ -16,6 +16,13 @@
       ],
       "news": [
         {
+          "source": "Search Engine Roundtable",
+          "title": "Google Search Ranking Volatility - The Calm Before The Storm",
+          "url": "https://www.seroundtable.com/google-search-ranking-volatility-calm-before-the-storm-42638.html",
+          "date": "2026-11-29",
+          "summary": "Google just completed the rollout of the Google November 2026 core update and then preannounced the December 2026 core update."
+        },
+        {
           "source": "Search Engine Journal",
           "title": "Core Updates, Ranking Feedback, Google-Agent & WordPress - SEO Pulse",
           "url": "https://www.searchenginejournal.com/seo-pulse-core-updates-ranking-feedback-google-agent-wordpress/599171/",
@@ -63,16 +70,18 @@
           "url": "https://www.searchenginejournal.com/google-documents-advance-notice-for-significant-ranking-updates/598773/",
           "date": "2026-11-24",
           "summary": "New Search documentation explains when sites get advance notice of significant ranking updates, how to send feedback on them, and a new UK appeal route."
-        },
-        {
-          "source": "Search Engine Journal",
-          "title": "Check Your Nov. 18 Rank Data Before Blaming The Core Update",
-          "url": "https://www.searchenginejournal.com/check-your-nov-18-rank-data-before-blaming-the-core-update/598449/",
-          "date": "2026-11-23",
-          "summary": "A rank tracker received about a tenth of its usual Google results for hours during the core update, with a sign-in page among the blocks."
         }
       ],
       "community": [
+        {
+          "source": "Bluesky",
+          "author": "Barry Schwartz",
+          "handle": "rustybrick.com",
+          "url": "https://bsky.app/profile/rustybrick.com/post/3n3heynjk5g2u",
+          "date": "2026-11-29",
+          "text": "Google Search ranking volatility calm before the storm - between the November and December core updates - this might be big and it is causing anxiety in the SEO industry...",
+          "likes": 3
+        },
         {
           "source": "Bluesky",
           "author": "Glenn Gabe",
@@ -135,15 +144,6 @@
           "date": "2026-11-24",
           "text": "The Google December 2026 core update pre-announcement is confusing - I made a quick video to try to clarify what this is all about",
           "likes": 2
-        },
-        {
-          "source": "Bluesky",
-          "author": "Barry Schwartz",
-          "handle": "rustybrick.com",
-          "url": "https://bsky.app/profile/rustybrick.com/post/3n33auw3aakmv",
-          "date": "2026-11-24",
-          "text": "Not a huge fan of AI for infographics but I made this to summarize the Google core update news because it is confusing - Pre-announced December core update that I covered at",
-          "likes": 1
         }
       ]
     },
@@ -406,7 +406,7 @@
     "https://bsky.app/profile/glenngabe.bsky.social/post/3n254iceebk2r",
     "https://bsky.app/profile/lilyray.nyc/post/3mzy52ldzg22a"
   ],
-  "checkedAt": "2026-11-28T15:42:05.849Z",
-  "changedAt": "2026-11-28T15:42:05.849Z",
+  "checkedAt": "2026-11-29T15:44:27.612Z",
+  "changedAt": "2026-11-29T15:44:27.612Z",
   "statusChangedAt": "2026-11-24T17:58:21.013Z"
 }

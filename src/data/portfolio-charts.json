@@ -1,0 +1,58 @@
+{
+  "updatedAt": "2026-11-29",
+  "source": "Google Search Console",
+  "series": [
+    {
+      "sector": "Fitness training site",
+      "months": [
+        { "ym": "2026-03", "clicks": 311 },
+        { "ym": "2026-04", "clicks": 363 },
+        { "ym": "2026-05", "clicks": 606 },
+        { "ym": "2026-06", "clicks": 1020 },
+        { "ym": "2026-07", "clicks": 2155 },
+        { "ym": "2026-08", "clicks": 2776 },
+        { "ym": "2026-09", "clicks": 3309 },
+        { "ym": "2026-10", "clicks": 3175 }
+      ]
+    },
+    {
+      "sector": "Local noise data site",
+      "months": [
+        { "ym": "2026-03", "clicks": 6 },
+        { "ym": "2026-04", "clicks": 61 },
+        { "ym": "2026-05", "clicks": 197 },
+        { "ym": "2026-06", "clicks": 596 },
+        { "ym": "2026-07", "clicks": 866 },
+        { "ym": "2026-08", "clicks": 1837 },
+        { "ym": "2026-09", "clicks": 2056 },
+        { "ym": "2026-10", "clicks": 1912 }
+      ]
+    },
+    {
+      "sector": "Cycling equipment review site",
+      "months": [
+        { "ym": "2026-01", "clicks": 114 },
+        { "ym": "2026-02", "clicks": 93 },
+        { "ym": "2026-03", "clicks": 78 },
+        { "ym": "2026-04", "clicks": 92 },
+        { "ym": "2026-05", "clicks": 103 },
+        { "ym": "2026-06", "clicks": 79 },
+        { "ym": "2026-07", "clicks": 140 },
+        { "ym": "2026-08", "clicks": 243 },
+        { "ym": "2026-09", "clicks": 216 },
+        { "ym": "2026-10", "clicks": 341 }
+      ]
+    },
+    {
+      "sector": "Printer review site",
+      "months": [
+        { "ym": "2026-05", "clicks": 49 },
+        { "ym": "2026-06", "clicks": 92 },
+        { "ym": "2026-07", "clicks": 142 },
+        { "ym": "2026-08", "clicks": 174 },
+        { "ym": "2026-09", "clicks": 476 },
+        { "ym": "2026-10", "clicks": 263 }
+      ]
+    }
+  ]
+}

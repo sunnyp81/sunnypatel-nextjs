@@ -7,6 +7,7 @@ import iterations from "@/data/proof-iterations.json";
 import { AGENCY_RESULTS_PULLED, AGENCY_SITES } from "@/data/agency-results";
 import { AGENCY_ROLE } from "@/data/agency-role";
 import { AgencyResultsExplorer } from "@/components/sections/agency-results-explorer";
+import { PortfolioCharts } from "@/components/sections/portfolio-charts";
 import { Navbar } from "@/components/sections/navbar";
 import { Footer } from "@/components/sections/footer";
 import { Breadcrumb } from "@/components/breadcrumb";
@@ -93,6 +94,16 @@ export default function ProofPage() {
           <a href="#agency-results-method" className="text-brand hover:underline">The method and the limits</a> sit under the cards.
         </p>
         <AgencyResultsExplorer />
+      </section>
+
+      <section id="own-sites" aria-labelledby="own-sites-title" className="mb-12 scroll-mt-28">
+        <h2 id="own-sites-title" className="mb-4 text-xl font-bold text-foreground" style={{ fontFamily: "var(--font-heading)" }}>
+          Sites I own and run, month by month
+        </h2>
+        <p className="mb-2 text-sm leading-relaxed text-muted-foreground">
+          Six sites I built and run. Each chart shows Google clicks per month from Search Console. Every point is a measured month. The site names stay private.
+        </p>
+        <PortfolioCharts />
       </section>
 
       <h2 className="mb-4 text-xl font-bold text-foreground" style={{ fontFamily: "var(--font-heading)" }}>

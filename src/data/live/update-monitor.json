@@ -16,6 +16,13 @@
       ],
       "news": [
         {
+          "source": "GSQi (Glenn Gabe)",
+          "title": "‘Twas The Core Before Core - Google’s November 2026 Broad Core Update - Analysis, Findings, and Case Studies",
+          "url": "https://www.gsqi.com/marketing-blog/twas-the-core-before-core-google-november-2026-core-update-analysis-case-studies/",
+          "date": "2026-11-30",
+          "summary": "‘Twas the night before Christmas and all through the house, not a creature was stirring, not even Reddit… :) Google has been busy in 2026, to say the least."
+        },
+        {
           "source": "Search Engine Roundtable",
           "title": "Google Search Ranking Volatility - The Calm Before The Storm",
           "url": "https://www.seroundtable.com/google-search-ranking-volatility-calm-before-the-storm-42638.html",
@@ -63,16 +70,18 @@
           "url": "https://www.searchenginejournal.com/google-november-2026-core-update-complete/598751/",
           "date": "2026-11-24",
           "summary": "Google’s November 2026 core update finished Nov. 24, just before a holiday week that could complicate Search Console comparisons for retailers."
-        },
-        {
-          "source": "Search Engine Journal",
-          "title": "Google Explains How To Send Feedback On A Core Update",
-          "url": "https://www.searchenginejournal.com/google-documents-advance-notice-for-significant-ranking-updates/598773/",
-          "date": "2026-11-24",
-          "summary": "New Search documentation explains when sites get advance notice of significant ranking updates, how to send feedback on them, and a new UK appeal route."
         }
       ],
       "community": [
+        {
+          "source": "Bluesky",
+          "author": "Glenn Gabe",
+          "handle": "glenngabe.bsky.social",
+          "url": "https://bsky.app/profile/glenngabe.bsky.social/post/3n3jrh6nw6c2n",
+          "date": "2026-11-30",
+          "text": "If you're interested in broad core updates, then grab a pot of coffee, some eggnog, and maybe some red bulls :) -> 'Twas The Core Before Core' - Google’s November 2026 Broad Core Update - Analysis, Findings, and Case…",
+          "likes": 5
+        },
         {
           "source": "Bluesky",
           "author": "Barry Schwartz",
@@ -135,15 +144,6 @@
           "date": "2026-11-24",
           "text": "I believe the core update will complete soon, maybe today. With this update, I haven't seen tremors during the rollout yet, which we sometimes see during broad core updates.",
           "likes": 0
-        },
-        {
-          "source": "Bluesky",
-          "author": "Barry Schwartz",
-          "handle": "rustybrick.com",
-          "url": "https://bsky.app/profile/rustybrick.com/post/3n33cegt7cs2b",
-          "date": "2026-11-24",
-          "text": "The Google December 2026 core update pre-announcement is confusing - I made a quick video to try to clarify what this is all about",
-          "likes": 2
         }
       ]
     },
@@ -406,7 +406,7 @@
     "https://bsky.app/profile/glenngabe.bsky.social/post/3n254iceebk2r",
     "https://bsky.app/profile/lilyray.nyc/post/3mzy52ldzg22a"
   ],
-  "checkedAt": "2026-11-30T00:30:26.760Z",
-  "changedAt": "2026-11-30T00:30:26.760Z",
+  "checkedAt": "2026-11-30T19:31:33.557Z",
+  "changedAt": "2026-11-30T19:31:33.557Z",
   "statusChangedAt": "2026-11-24T17:58:21.013Z"
 }

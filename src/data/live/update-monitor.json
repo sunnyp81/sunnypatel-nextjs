@@ -16,6 +16,20 @@
       ],
       "news": [
         {
+          "source": "Search Engine Journal",
+          "title": "Google’s Core Update Saw Blog Traffic Fall As Store Pages Gained",
+          "url": "https://www.searchenginejournal.com/googles-core-update-saw-blog-traffic-fall-as-store-pages-gained/600168/",
+          "date": "2026-12-04",
+          "summary": "Across one agency's client sites, blog posts lost rankings in the core update's first two weeks while product and category pages gained clicks."
+        },
+        {
+          "source": "Search Engine Journal",
+          "title": "The Panda-Style Update Happened - Google Called It The November Core Update",
+          "url": "https://www.searchenginejournal.com/the-panda-style-update-happened-google-called-it-the-november-core-update/599767/",
+          "date": "2026-12-03",
+          "summary": "Templated sections lost visibility in Google's November core update, giving site owners a place to start their review before December."
+        },
+        {
           "source": "GSQi (Glenn Gabe)",
           "title": "‘Twas The Core Before Core - Google’s November 2026 Broad Core Update - Analysis, Findings, and Case Studies",
           "url": "https://www.gsqi.com/marketing-blog/twas-the-core-before-core-google-november-2026-core-update-analysis-case-studies/",
@@ -56,23 +70,18 @@
           "url": "https://www.seroundtable.com/google-november-2026-core-update-done-42571.html",
           "date": "2026-11-24",
           "summary": "Google's November 2026 broad core update has officially completed rolling out. Google updated the Search Status Dashboard to document the rollout completed on November 24, 2026 at 9:03 am ET."
-        },
-        {
-          "source": "Search Engine Journal",
-          "title": "Google Announces December 2026 Core Update Ahead Of Rollout",
-          "url": "https://www.searchenginejournal.com/google-december-2026-core-update/598760/",
-          "date": "2026-11-24",
-          "summary": "Google announced a December core update focused on ranking relevant content for longer questions and improving results when personalization is on."
-        },
-        {
-          "source": "Search Engine Journal",
-          "title": "Google Confirms November 2026 Core Update Is Complete",
-          "url": "https://www.searchenginejournal.com/google-november-2026-core-update-complete/598751/",
-          "date": "2026-11-24",
-          "summary": "Google’s November 2026 core update finished Nov. 24, just before a holiday week that could complicate Search Console comparisons for retailers."
         }
       ],
       "community": [
+        {
+          "source": "Bluesky",
+          "author": "Glenn Gabe",
+          "handle": "glenngabe.bsky.social",
+          "url": "https://bsky.app/profile/glenngabe.bsky.social/post/3n3rotzmwps2i",
+          "date": "2026-12-03",
+          "text": "From Case 6 in my Nov core update post. If you are paywalling content, MAKE SURE GOOGLE KNOWS THAT (by adding paywall structured data).",
+          "likes": 2
+        },
         {
           "source": "Bluesky",
           "author": "Glenn Gabe",
@@ -135,15 +144,6 @@
           "date": "2026-11-24",
           "text": "The Google November 2026 core update is now officially done rolling out - here is everything we know",
           "likes": 1
-        },
-        {
-          "source": "Bluesky",
-          "author": "Glenn Gabe",
-          "handle": "glenngabe.bsky.social",
-          "url": "https://bsky.app/profile/glenngabe.bsky.social/post/3n32s7sgrcc2e",
-          "date": "2026-11-24",
-          "text": "I believe the core update will complete soon, maybe today. With this update, I haven't seen tremors during the rollout yet, which we sometimes see during broad core updates.",
-          "likes": 0
         }
       ]
     },
@@ -406,7 +406,7 @@
     "https://bsky.app/profile/glenngabe.bsky.social/post/3n254iceebk2r",
     "https://bsky.app/profile/lilyray.nyc/post/3mzy52ldzg22a"
   ],
-  "checkedAt": "2026-12-02T03:08:21.603Z",
-  "changedAt": "2026-12-02T03:08:21.603Z",
+  "checkedAt": "2026-12-04T09:45:01.221Z",
+  "changedAt": "2026-12-04T09:45:01.221Z",
   "statusChangedAt": "2026-11-24T17:58:21.013Z"
 }

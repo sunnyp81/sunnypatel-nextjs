@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { buildMetadata } from "@/lib/metadata";
 import proof from "@/data/proof.json";
+import aiReferralStudy from "../../../public/downloads/ai-referral-traffic-study-2026-09-21-v2.json";
 import { ProofWeeklyPeak } from "@/components/sections/proof-weekly-peak";
 import iterations from "@/data/proof-iterations.json";
 import { AGENCY_RESULTS_PULLED, AGENCY_SITES } from "@/data/agency-results";
@@ -31,6 +32,11 @@ export const metadata = buildMetadata({
   path: "/proof",
 });
 
+
+const aiReferralPanel = aiReferralStudy.panel;
+const formatNumber = new Intl.NumberFormat("en-GB");
+const studyDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const aiReferralWindow = aiReferralStudy.window.map((date) => studyDate.format(new Date(date))).join(" to ");
 
 const seoConsultantReading = proof.rankings.find((r) => r.query === "seo consultant reading");
 
@@ -78,7 +84,7 @@ export default function ProofPage() {
         Most consultants show you logos. Here are my live numbers.
       </h1>
       <p className="mb-12 max-w-2xl text-base leading-relaxed text-muted-foreground">
-        Six sites I own and run come first. Client results from 16 sites follow. This site&apos;s own live Search Console data sits at the bottom.
+        Google clicks and AI assistant referrals from sites I own, followed by anonymised client results and live Search Console data for this site.
       </p>
 
       <section id="own-sites" aria-labelledby="own-sites-title" className="mb-12 scroll-mt-28">
@@ -89,6 +95,23 @@ export default function ProofPage() {
           Six sites I built and run. Each chart shows Google clicks per month from Search Console. Every point is a measured month. The site names stay private.
         </p>
         <PortfolioCharts />
+      </section>
+
+      <section id="owned-ai-referrals" aria-labelledby="owned-ai-referrals-title" className="mb-12 scroll-mt-28 border-y border-border py-6">
+        <h2 id="owned-ai-referrals-title" className="mb-3 text-xl font-bold text-foreground" style={{ fontFamily: "var(--font-heading)" }}>
+          What AI assistants sent to my sites
+        </h2>
+        <p className="mb-3 text-sm leading-relaxed text-muted-foreground">
+          From {aiReferralWindow}, GA4 recorded <strong className="text-foreground">{formatNumber.format(aiReferralPanel.ai_sessions)} sessions</strong> with a source matching one of five AI assistants. That was {aiReferralPanel.ai_share_of_all_pct}% of {formatNumber.format(aiReferralPanel.sessions)} sessions across {aiReferralPanel.n_sites} of my own sites with traffic in that period.
+        </p>
+        <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
+          These are sessions with matching source labels, not counts of citations or recommendations. This is a dated snapshot of my portfolio, not an industry benchmark or a client result.
+        </p>
+        <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+          <li><Link href="/blog/ai-referral-traffic-study/" className="text-brand underline underline-offset-4">Read the study and method</Link></li>
+          <li><Link href="/downloads/ai-referral-traffic-study-2026-09-21-v2.csv" className="text-brand underline underline-offset-4">Get the data (CSV)</Link></li>
+          <li><Link href="/ai-visibility-results/" className="text-brand underline underline-offset-4">See individual site examples</Link></li>
+        </ul>
       </section>
 
       <section id="agency-results" aria-labelledby="agency-results-title" className="mb-12 scroll-mt-28">

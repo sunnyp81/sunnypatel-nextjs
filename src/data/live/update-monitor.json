@@ -77,6 +77,15 @@
           "source": "Bluesky",
           "author": "Glenn Gabe",
           "handle": "glenngabe.bsky.social",
+          "url": "https://bsky.app/profile/glenngabe.bsky.social/post/3n43rowitm22o",
+          "date": "2026-12-07",
+          "text": ":) Will be interesting to see when the December broad core update starts rolling out. It might be this week... but only Google knows.",
+          "likes": 1
+        },
+        {
+          "source": "Bluesky",
+          "author": "Glenn Gabe",
+          "handle": "glenngabe.bsky.social",
           "url": "https://bsky.app/profile/glenngabe.bsky.social/post/3n3rotzmwps2i",
           "date": "2026-12-03",
           "text": "From Case 6 in my Nov core update post. If you are paywalling content, MAKE SURE GOOGLE KNOWS THAT (by adding paywall structured data).",
@@ -135,15 +144,6 @@
           "date": "2026-11-24",
           "text": "Google November 2026 core update is complete - here is a short short video I just made on this news - more details at",
           "likes": 3
-        },
-        {
-          "source": "Bluesky",
-          "author": "Barry Schwartz",
-          "handle": "rustybrick.com",
-          "url": "https://bsky.app/profile/rustybrick.com/post/3n32tbqt4r62q",
-          "date": "2026-11-24",
-          "text": "The Google November 2026 core update is now officially done rolling out - here is everything we know",
-          "likes": 1
         }
       ]
     },
@@ -406,7 +406,7 @@
     "https://bsky.app/profile/glenngabe.bsky.social/post/3n254iceebk2r",
     "https://bsky.app/profile/lilyray.nyc/post/3mzy52ldzg22a"
   ],
-  "checkedAt": "2026-12-07T00:25:12.971Z",
-  "changedAt": "2026-12-07T00:25:12.971Z",
+  "checkedAt": "2026-12-07T19:57:12.670Z",
+  "changedAt": "2026-12-07T19:57:12.670Z",
   "statusChangedAt": "2026-11-24T17:58:21.013Z"
 }

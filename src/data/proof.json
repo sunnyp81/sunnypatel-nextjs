@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-07",
   "source": "Google Search Console API, sc-domain:sunnypatel.co.uk",
   "summary28d": {
-    "clicks": 132,
-    "impressions": 53445,
-    "avgPosition": 20.6
+    "clicks": 85,
+    "impressions": 56914,
+    "avgPosition": 21.2
   },
   "summary12mo": {
-    "clicks": 659,
-    "impressions": 464826,
-    "avgPosition": 27.7
+    "clicks": 680,
+    "impressions": 482624,
+    "avgPosition": 27.6
   },
   "rankings": [
     {
@@ -18,7 +18,7 @@
     },
     {
       "query": "seo consultant reading",
-      "position": 5.9
+      "position": 5.8
     },
     {
       "query": "best geo marketing agency in the uk",
@@ -26,7 +26,7 @@
     },
     {
       "query": "best geo agency uk",
-      "position": 8.2
+      "position": 8.4
     },
     {
       "query": "technical seo services reading",
@@ -38,10 +38,6 @@
     }
   ],
   "weeklyClicks": [
-    {
-      "weekStart": "2026-10-03",
-      "clicks": 23
-    },
     {
       "weekStart": "2026-10-10",
       "clicks": 21
@@ -69,6 +65,10 @@
     {
       "weekStart": "2026-11-21",
       "clicks": 17
+    },
+    {
+      "weekStart": "2026-11-28",
+      "clicks": 22
     }
   ],
   "caseStudy": {

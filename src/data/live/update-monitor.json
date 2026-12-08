@@ -1,6 +1,57 @@
 {
   "updates": [
     {
+      "id": "heo3hA3QQ3rnMjqxFW5z",
+      "name": "December 2026 spam update",
+      "type": "spam",
+      "start": "2026-12-08T08:29:00+00:00",
+      "end": null,
+      "status": "rolling-out",
+      "url": "https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z",
+      "googleNotes": [
+        {
+          "when": "2026-12-08T08:29:34+00:00",
+          "text": "Released the December 2026 spam update, which applies globally and to all languages. The rollout may take up to a week to complete."
+        }
+      ],
+      "news": [
+        {
+          "source": "Search Engine Roundtable",
+          "title": "Google Unleashed The December 2026 Spam Update",
+          "url": "https://www.seroundtable.com/google-december-2026-spam-update-42709.html",
+          "date": "2026-12-08",
+          "summary": "Google announced the December 2026 spam update and said it could take up to a week to roll out (though Google posted two weeks on LinkedIn). This is a global update and impacts all languages."
+        },
+        {
+          "source": "Search Engine Journal",
+          "title": "Google Announces December 2026 Spam Update",
+          "url": "https://www.searchenginejournal.com/google-announces-december-2026-spam-update/600601/",
+          "date": "2026-12-08",
+          "summary": "Google's December spam update comes with new guidance on why some ranking losses cannot be reversed."
+        }
+      ],
+      "community": [
+        {
+          "source": "Bluesky",
+          "author": "Barry Schwartz",
+          "handle": "rustybrick.com",
+          "url": "https://bsky.app/profile/rustybrick.com/post/3n45ojeidti2d",
+          "date": "2026-12-08",
+          "text": "👾 Google unleashed the Google December 2026 spam update which should take a week or so to roll out - we were expecting the core update but got a spam update",
+          "likes": 2
+        },
+        {
+          "source": "Bluesky",
+          "author": "Glenn Gabe",
+          "handle": "glenngabe.bsky.social",
+          "url": "https://bsky.app/profile/glenngabe.bsky.social/post/3n45pnmqrmc23",
+          "date": "2026-12-08",
+          "text": "The fifth, yes FIFTH, spam update of the year. Again, that tells you something about the amount of spamming going on to game AI Search... Google said it could take up to two weeks to roll out, which would be 12/22-ish.",
+          "likes": 2
+        }
+      ]
+    },
+    {
       "id": "AXrqxXXdtSjj3672ux7X",
       "name": "December 2026 core update",
       "type": "core",
@@ -406,7 +457,7 @@
     "https://bsky.app/profile/glenngabe.bsky.social/post/3n254iceebk2r",
     "https://bsky.app/profile/lilyray.nyc/post/3mzy52ldzg22a"
   ],
-  "checkedAt": "2026-12-07T19:57:12.670Z",
-  "changedAt": "2026-12-07T19:57:12.670Z",
-  "statusChangedAt": "2026-11-24T17:58:21.013Z"
+  "checkedAt": "2026-12-08T18:49:54.377Z",
+  "changedAt": "2026-12-08T18:49:54.377Z",
+  "statusChangedAt": "2026-12-08T18:49:54.377Z"
 }

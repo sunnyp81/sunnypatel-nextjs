@@ -5,16 +5,27 @@
       "name": "December 2026 spam update",
       "type": "spam",
       "start": "2026-12-08T08:29:00+00:00",
-      "end": null,
-      "status": "rolling-out",
+      "end": "2026-12-09T12:45:00+00:00",
+      "status": "complete",
       "url": "https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z",
       "googleNotes": [
         {
           "when": "2026-12-08T08:29:34+00:00",
           "text": "Released the December 2026 spam update, which applies globally and to all languages. The rollout may take up to a week to complete."
+        },
+        {
+          "when": "2026-12-09T12:43:06+00:00",
+          "text": "The rollout was complete as of December 9, 2026."
         }
       ],
       "news": [
+        {
+          "source": "Search Engine Roundtable",
+          "title": "Google December 2026 Spam Update Has Finished Rolling Out",
+          "url": "https://www.seroundtable.com/google-december-2026-spam-update-done-42721.html",
+          "date": "2026-12-09",
+          "summary": "The Google December 2026 spam update is now done rolling out. It started on Tuesday, December 8, 2026 at around 3:00 am ET and completed on December 9, 2026 at 7:43 am ET."
+        },
         {
           "source": "Search Engine Roundtable",
           "title": "Google Unleashed The December 2026 Spam Update",
@@ -457,7 +468,7 @@
     "https://bsky.app/profile/glenngabe.bsky.social/post/3n254iceebk2r",
     "https://bsky.app/profile/lilyray.nyc/post/3mzy52ldzg22a"
   ],
-  "checkedAt": "2026-12-08T18:49:54.377Z",
-  "changedAt": "2026-12-08T18:49:54.377Z",
-  "statusChangedAt": "2026-12-08T18:49:54.377Z"
+  "checkedAt": "2026-12-09T21:25:24.028Z",
+  "changedAt": "2026-12-09T21:25:24.028Z",
+  "statusChangedAt": "2026-12-09T21:25:24.028Z"
 }

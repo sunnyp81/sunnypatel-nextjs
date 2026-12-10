@@ -139,6 +139,15 @@
           "source": "Bluesky",
           "author": "Glenn Gabe",
           "handle": "glenngabe.bsky.social",
+          "url": "https://bsky.app/profile/glenngabe.bsky.social/post/3n4df426alk2g",
+          "date": "2026-12-10",
+          "text": "Right before the December core update. Google says minor update to the QRG, but there are some interesting additions/refinements there (like multi-part queries, HM+, mildly misleading content, etc.) Still digging in...",
+          "likes": 2
+        },
+        {
+          "source": "Bluesky",
+          "author": "Glenn Gabe",
+          "handle": "glenngabe.bsky.social",
           "url": "https://bsky.app/profile/glenngabe.bsky.social/post/3n43rowitm22o",
           "date": "2026-12-07",
           "text": ":) Will be interesting to see when the December broad core update starts rolling out. It might be this week... but only Google knows.",
@@ -197,15 +206,6 @@
           "date": "2026-11-24",
           "text": "Google preannounced the December 2026 core update but we don't know when it will launch exactly - here is what we do know.",
           "likes": 2
-        },
-        {
-          "source": "Bluesky",
-          "author": "Barry Schwartz",
-          "handle": "rustybrick.com",
-          "url": "https://bsky.app/profile/rustybrick.com/post/3n32usnoalc2e",
-          "date": "2026-11-24",
-          "text": "Google November 2026 core update is complete - here is a short short video I just made on this news - more details at",
-          "likes": 3
         }
       ]
     },
@@ -468,7 +468,7 @@
     "https://bsky.app/profile/glenngabe.bsky.social/post/3n254iceebk2r",
     "https://bsky.app/profile/lilyray.nyc/post/3mzy52ldzg22a"
   ],
-  "checkedAt": "2026-12-09T21:25:24.028Z",
-  "changedAt": "2026-12-09T21:25:24.028Z",
+  "checkedAt": "2026-12-10T23:11:35.750Z",
+  "changedAt": "2026-12-10T23:11:35.750Z",
   "statusChangedAt": "2026-12-09T21:25:24.028Z"
 }

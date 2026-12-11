@@ -21,6 +21,20 @@
       "news": [
         {
           "source": "Search Engine Roundtable",
+          "title": "Search News Buzz Video Recap: Google December 2026 Spam Update Review, Search Console AI API, Google Search Is Iterating & Ads Are Reinventing",
+          "url": "https://www.seroundtable.com/video-12-11-2026-42735.html",
+          "date": "2026-12-11",
+          "summary": "This week, we covered the Google December 2026 spam update, which was released on December 8th and ended the next day, December 9th."
+        },
+        {
+          "source": "Search Engine Roundtable",
+          "title": "Google Pre-Core Update Search Volatility Hits Hard",
+          "url": "https://www.seroundtable.com/google-pre-core-update-volatility-42744.html",
+          "date": "2026-12-11",
+          "summary": "The Google December 2026 spam update started on December 8th and completed on December 9th and we are now awaiting the pre-announced Google December 2026 core update."
+        },
+        {
+          "source": "Search Engine Roundtable",
           "title": "Google December 2026 Spam Update Has Finished Rolling Out",
           "url": "https://www.seroundtable.com/google-december-2026-spam-update-done-42721.html",
           "date": "2026-12-09",
@@ -42,6 +56,15 @@
         }
       ],
       "community": [
+        {
+          "source": "Bluesky",
+          "author": "Barry Schwartz",
+          "handle": "rustybrick.com",
+          "url": "https://bsky.app/profile/rustybrick.com/post/3n4fgtwayoo2z",
+          "date": "2026-12-11",
+          "text": "Google pre-core update search ranking volatility is hitting hard right now - is this the December core update or residual from the spam update?",
+          "likes": 3
+        },
         {
           "source": "Bluesky",
           "author": "Barry Schwartz",
@@ -77,6 +100,13 @@
         }
       ],
       "news": [
+        {
+          "source": "Search Engine Journal",
+          "title": "Publisher Traffic During Google’s November Core Update - U.K. State Of Publishing 2026",
+          "url": "https://www.searchenginejournal.com/publisher-traffic-during-googles-november-core-update-u-k-state-of-publishing-2026/600763/",
+          "date": "2026-12-11",
+          "summary": "Fifty-two U.K. publishers recorded 972 million visits in November. Regional news sites fell 7.4%, digital publishers rose 8.2%, and Google's core update rolled out mid-month."
+        },
         {
           "source": "Search Engine Journal",
           "title": "Google’s Core Update Saw Blog Traffic Fall As Store Pages Gained",
@@ -125,13 +155,6 @@
           "url": "https://www.seroundtable.com/google-december-2026-core-update-42615.html",
           "date": "2026-11-24",
           "summary": "Google has preannounced the December 2026 core update, which is new for Google. The December 2026 core update is not live yet, but it will be live sometime in December."
-        },
-        {
-          "source": "Search Engine Roundtable",
-          "title": "Google November 2026 Core Update Has Completed Rolling Out - What Happened?",
-          "url": "https://www.seroundtable.com/google-november-2026-core-update-done-42571.html",
-          "date": "2026-11-24",
-          "summary": "Google's November 2026 broad core update has officially completed rolling out. Google updated the Search Status Dashboard to document the rollout completed on November 24, 2026 at 9:03 am ET."
         }
       ],
       "community": [
@@ -468,7 +491,7 @@
     "https://bsky.app/profile/glenngabe.bsky.social/post/3n254iceebk2r",
     "https://bsky.app/profile/lilyray.nyc/post/3mzy52ldzg22a"
   ],
-  "checkedAt": "2026-12-10T23:11:35.750Z",
-  "changedAt": "2026-12-10T23:11:35.750Z",
+  "checkedAt": "2026-12-11T23:45:34.777Z",
+  "changedAt": "2026-12-11T23:45:34.777Z",
   "statusChangedAt": "2026-12-09T21:25:24.028Z"
 }

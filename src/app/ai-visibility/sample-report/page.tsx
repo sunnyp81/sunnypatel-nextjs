@@ -6,6 +6,7 @@ import { Footer } from "@/components/sections/footer";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { GradientButton } from "@/components/ui/gradient-button";
 import { schemaGraph, breadcrumbSchema } from "@/lib/schema";
+import { AiVisibilityRoadmap, type RoadmapRow } from "@/components/ai-visibility-roadmap";
 import {
   SAMPLE_OBSERVATION as OBS,
   CITED_URLS,
@@ -21,7 +22,7 @@ export function generateMetadata() {
   return buildMetadata({
     title: "AI Visibility Audit Sample: One Question, One Run",
     description:
-      "A worked example of the AI Visibility Audit on my own business: one ChatGPT question, one signed-out run, with mention, citation and recommendation recorded separately.",
+      "Worked example of the £795 AI Visibility Audit: one dated, signed-out ChatGPT question on my own business. Mention, citation and recommendation kept separate.",
     path: "/ai-visibility/sample-report",
   });
 }
@@ -46,6 +47,45 @@ const SCHEMA = schemaGraph(
     { name: "Sample report", url: URL_ },
   ])
 );
+
+
+/** Roadmap rows derived only from the one observation above. "You" is the business being audited, here my own. */
+const SAMPLE_ROADMAP_ROWS: RoadmapRow[] = [
+  {
+    finding: "The answer cited my homepage, not my Reading service page",
+    evidence: "Run 1 cited URL list (section 3)",
+    owner: "You",
+    effort: "Half a day",
+    action:
+      "Check that the Reading service page states the same facts the answer used (independent, services, £495 audit) and is linked clearly from the homepage.",
+    retest:
+      "Rerun the same question and record which URL is cited. One run cannot show whether the homepage citation is stable.",
+  },
+  {
+    finding: "\"Free 20-minute initial diagnosis call\" is described inconsistently on my site",
+    evidence: "Portrayal check (section 4): some pages say call, others a form request",
+    owner: "You",
+    effort: "Under 1 hour",
+    action: "Pick one description of the free diagnosis and use it on every page.",
+    retest: "Rerun the question and the branded checks, then compare how the offer is described.",
+  },
+  {
+    finding: "The £795 audit is not in the answer",
+    evidence: "Portrayal check (section 4): the offer post-dates the capture",
+    owner: "You",
+    effort: "Under 1 hour",
+    action: "No change yet. The answer predates the offer, so there is nothing to fix until a newer run shows it missing.",
+    retest: "Run the same question again and record whether the audit is mentioned.",
+  },
+  {
+    finding: "Only one run is on file",
+    evidence: "Run structure (above): runs 2 and 3 not on file",
+    owner: "Me, under separate scope",
+    effort: "Under 1 hour",
+    action: "Complete two more signed-out runs on separate days before treating any of this as a baseline.",
+    retest: "Report all three runs side by side, with any missing run labelled missing, never zero.",
+  },
+];
 
 const H2 = "mb-4 text-2xl font-bold text-foreground";
 const H2_STYLE = { fontFamily: "var(--font-heading)", letterSpacing: "-0.02em" } as const;
@@ -82,7 +122,7 @@ export default function SampleReportPage() {
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
               This is a small demonstration on my own business. I asked ChatGPT one buyer
               question, signed out, once, and recorded what it said. It shows the format of the{" "}
-              <Link href="/ai-visibility/" className="text-brand hover:underline">
+              <Link href="/ai-visibility/" className="text-brand underline underline-offset-4 hover:text-foreground">
                 £795 AI Visibility Audit
               </Link>
               . It is not a client result and it is not a statistically meaningful sample.
@@ -118,7 +158,7 @@ export default function SampleReportPage() {
             <h2 id="conditions" className={H2} style={H2_STYLE}>
               1. The question and the test conditions
             </h2>
-            <div className="overflow-x-auto rounded-xl border border-hairline dark:border-white/[0.08]">
+            <div className="overflow-x-auto rounded-xl border border-hairline dark:border-white/[0.08]" tabIndex={0} role="region" aria-labelledby="conditions">
               <table className="w-full min-w-[480px] border-collapse">
                 <caption className="sr-only">Test conditions for the sample observation</caption>
                 <tbody className="divide-y divide-hairline dark:divide-white/[0.08]">
@@ -159,7 +199,7 @@ export default function SampleReportPage() {
               They are recorded in separate rows and never added into one score. Counts are out
               of 1 answer, so no percentage is shown.
             </p>
-            <div className="overflow-x-auto rounded-xl border border-hairline dark:border-white/[0.08]">
+            <div className="overflow-x-auto rounded-xl border border-hairline dark:border-white/[0.08]" tabIndex={0} role="region" aria-labelledby="outcomes">
               <table className="w-full min-w-[520px] border-collapse">
                 <caption className="sr-only">Mention, owned-page citation and recommendation for the one answer observed</caption>
                 <thead className="bg-wash dark:bg-white/[0.03]">
@@ -194,7 +234,7 @@ export default function SampleReportPage() {
               between runs can be reported. For this sample only the first run is on file.
               The other two columns show the format, with no values.
             </p>
-            <div className="overflow-x-auto rounded-xl border border-hairline dark:border-white/[0.08]">
+            <div className="overflow-x-auto rounded-xl border border-hairline dark:border-white/[0.08]" tabIndex={0} role="region" aria-labelledby="runs">
               <table className="w-full min-w-[520px] border-collapse">
                 <caption className="sr-only">Run structure for the sample question: one run captured, two not on file</caption>
                 <thead className="bg-wash dark:bg-white/[0.03]">
@@ -238,7 +278,7 @@ export default function SampleReportPage() {
             <h2 id="sources" className={H2} style={H2_STYLE}>
               3. URLs ChatGPT cited, and the other providers shown
             </h2>
-            <div className="overflow-x-auto rounded-xl border border-hairline dark:border-white/[0.08]">
+            <div className="overflow-x-auto rounded-xl border border-hairline dark:border-white/[0.08]" tabIndex={0} role="region" aria-labelledby="sources">
               <table className="w-full min-w-[520px] border-collapse">
                 <caption className="sr-only">URLs cited in the answer, in the order shown</caption>
                 <thead className="bg-wash dark:bg-white/[0.03]">
@@ -268,9 +308,9 @@ export default function SampleReportPage() {
                 </span>
               ))}
               I have not evaluated them. In a client audit, two competitors you choose are
-              coded across all 60 answers. The answer showed 3 providers in total, and a
-              third-party citation sits behind each. A full audit turns that into a ranked
-              source map.
+              coded across all 60 answers. In this answer each provider was cited by its own
+              homepage; no directory, list article or review site was cited. A full audit
+              collects every cited URL across the 60 answers into a ranked source map.
             </p>
           </section>
 
@@ -282,7 +322,7 @@ export default function SampleReportPage() {
             <p className="mb-4 text-base leading-relaxed text-muted-foreground">
               Each fact ChatGPT stated was checked against the current site on 14 December 2026.
             </p>
-            <div className="overflow-x-auto rounded-xl border border-hairline dark:border-white/[0.08]">
+            <div className="overflow-x-auto rounded-xl border border-hairline dark:border-white/[0.08]" tabIndex={0} role="region" aria-labelledby="portrayal">
               <table className="w-full min-w-[560px] border-collapse">
                 <caption className="sr-only">Facts stated about the business, checked against the current site</caption>
                 <thead className="bg-wash dark:bg-white/[0.03]">
@@ -321,16 +361,16 @@ export default function SampleReportPage() {
               measurement from the answer observation above. It does not count citations, does
               not show why ChatGPT chose a page and is not added to anything in section 2. These
               figures come from my published{" "}
-              <Link href="/blog/ai-referral-traffic-study/" className="text-brand hover:underline">
+              <Link href="/blog/ai-referral-traffic-study/" className="text-brand underline underline-offset-4 hover:text-foreground">
                 AI referral traffic study
               </Link>{" "}
               and{" "}
-              <Link href="/ai-visibility-results/" className="text-brand hover:underline">
+              <Link href="/ai-visibility-results/" className="text-brand underline underline-offset-4 hover:text-foreground">
                 AI visibility results
               </Link>
               , with their windows.
             </p>
-            <div className="overflow-x-auto rounded-xl border border-hairline dark:border-white/[0.08]">
+            <div className="overflow-x-auto rounded-xl border border-hairline dark:border-white/[0.08]" tabIndex={0} role="region" aria-labelledby="referrals">
               <table className="w-full min-w-[520px] border-collapse">
                 <caption className="sr-only">GA4 assistant-attributed sessions on sunnypatel.co.uk, two overlapping windows</caption>
                 <thead className="bg-wash dark:bg-white/[0.03]">
@@ -369,7 +409,10 @@ export default function SampleReportPage() {
             </ul>
           </section>
 
-          {/* ROADMAP: <AiVisibilityRoadmap /> inserted by lead */}
+          <AiVisibilityRoadmap
+            rows={SAMPLE_ROADMAP_ROWS}
+            note="Rows below come from the one real run on this page. Owners are written as if I were the client. Your roadmap is built from your own 60 answers."
+          />
 
           {/* CTA */}
           <section className={`${CARD} p-6`} aria-labelledby="cta">

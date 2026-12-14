@@ -320,7 +320,7 @@ export default function AiVisibilityConsultantPage() {
                 <Link href="/ai-visibility/" className="text-brand hover:underline">
                   AI Visibility Audit
                 </Link>
-                : a £795 fixed-fee measurement of how ChatGPT answers your buyers'
+                : a £795 fixed-fee measurement of how ChatGPT answers your buyers&apos;
                 questions, delivered in 2 weeks with a walkthrough call. It covers
                 ChatGPT only. From there, the plan is yours to implement, or fractional
                 support is available from £1,500 per month, with the audit fee credited

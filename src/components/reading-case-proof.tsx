@@ -26,16 +26,17 @@ export function ReadingCaseProof() {
 
       <dl className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div>
-          <dt className="text-sm text-muted-foreground">Monthly organic visits</dt>
-          <dd className="mt-1 text-2xl font-semibold text-foreground">180 to 620</dd>
+          <dt className="text-sm text-muted-foreground">Baseline: organic visits a month</dt>
+          <dd className="mt-1 text-3xl font-semibold text-foreground">180</dd>
         </div>
         <div>
-          <dt className="text-sm text-muted-foreground">Monthly enquiries from organic</dt>
-          <dd className="mt-1 text-2xl font-semibold text-foreground">3x, as reported by the client</dd>
+          <dt className="text-sm text-muted-foreground">Outcome: organic visits a month</dt>
+          <dd className="mt-1 text-3xl font-semibold text-foreground">620</dd>
         </div>
         <div>
           <dt className="text-sm text-muted-foreground">Period</dt>
-          <dd className="mt-1 text-2xl font-semibold text-foreground">9 months, 2025</dd>
+          <dd className="mt-1 text-3xl font-semibold text-foreground">9 months</dd>
+          <dd className="text-sm text-muted-foreground">2025</dd>
         </div>
       </dl>
 
@@ -45,8 +46,8 @@ export function ReadingCaseProof() {
       </p>
 
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-        Client name withheld at their request. Figures are as reported in the published
-        case study, a before and after comparison rather than a controlled test.
+        Client name withheld. Figures are as published in the case study: a before and
+        after comparison over the engagement, not a controlled test.
       </p>
 
       <p className="mt-4">

@@ -4,6 +4,7 @@ import { Footer } from "@/components/sections/footer";
 import { ServiceInlineForm } from "@/components/service-inline-form";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { AiVisibilityProof } from "@/components/ai-visibility-proof";
+import { AiVisibilityRoadmap } from "@/components/ai-visibility-roadmap";
 import { GradientButton } from "@/components/ui/gradient-button";
 import { faqSchema, schemaGraph, breadcrumbSchema } from "@/lib/schema";
 import Link from "next/link";
@@ -303,7 +304,20 @@ export default function AiVisibilityPage() {
                 </li>
               ))}
             </ul>
+            <p className="mt-6 text-base leading-relaxed text-muted-foreground">
+              <Link
+                href="/ai-visibility/sample-report/"
+                className="font-medium text-brand underline underline-offset-4 hover:text-foreground"
+                data-cta-location="ai_visibility_sample_link"
+              >
+                See a worked example
+              </Link>
+              : one real ChatGPT question on my own business, one dated run, with mention,
+              citation and recommendation recorded separately and the limits stated.
+            </p>
           </section>
+
+          <AiVisibilityRoadmap />
 
           {/* Method / credibility */}
           <section className="mb-16">

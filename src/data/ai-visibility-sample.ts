@@ -52,7 +52,7 @@ export const COMPETITORS_AS_SHOWN = [
   { position: 3, name: "totalsurf Ltd", label: "Shown by ChatGPT with no category label" },
 ] as const;
 
-export type FactStatus = "Correct" | "Outdated" | "Unverified";
+export type FactStatus = "Correct" | "Outdated" | "Unverified" | "Not in answer";
 
 export const PORTRAYAL = [
   {
@@ -86,10 +86,10 @@ export const PORTRAYAL = [
       "A ranking judgement by the assistant, not a checkable fact. Recorded as shown, not scored.",
   },
   {
-    claim: "£795 AI Visibility Audit",
-    status: "Outdated" as FactStatus,
+    claim: "£795 AI Visibility Audit (not mentioned)",
+    status: "Not in answer" as FactStatus,
     check:
-      "Not mentioned in this answer. The audit was released after this capture, in November 2026, so the answer could not have included it. A later run would test whether it appears.",
+      "ChatGPT did not mention it. The offer was released on 4 November 2026, two days after this capture, so the answer could not have included it. A later run would test whether it appears.",
   },
 ] as const;
 

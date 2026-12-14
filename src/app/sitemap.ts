@@ -92,6 +92,12 @@ const staticRoutes: MetadataRoute.Sitemap = [
     priority: 0.7,
   },
   {
+    url: `${SITE_URL}/ai-visibility/sample-report/`,
+    lastModified: new Date("2026-12-14"),
+    changeFrequency: "monthly",
+    priority: 0.7,
+  },
+  {
     url: `${SITE_URL}/ai-visibility-results/`,
     lastModified: new Date("2026-08-26"),
     changeFrequency: "monthly",

@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-14",
   "source": "Google Search Console API, sc-domain:sunnypatel.co.uk",
   "summary28d": {
-    "clicks": 85,
-    "impressions": 56914,
-    "avgPosition": 21.2
+    "clicks": 94,
+    "impressions": 62628,
+    "avgPosition": 23
   },
   "summary12mo": {
-    "clicks": 680,
-    "impressions": 482624,
-    "avgPosition": 27.6
+    "clicks": 712,
+    "impressions": 501025,
+    "avgPosition": 27.5
   },
   "rankings": [
     {
@@ -22,11 +22,11 @@
     },
     {
       "query": "best geo marketing agency in the uk",
-      "position": 7.2
+      "position": 7
     },
     {
       "query": "best geo agency uk",
-      "position": 8.4
+      "position": 8.3
     },
     {
       "query": "technical seo services reading",
@@ -38,10 +38,6 @@
     }
   ],
   "weeklyClicks": [
-    {
-      "weekStart": "2026-10-10",
-      "clicks": 21
-    },
     {
       "weekStart": "2026-10-17",
       "clicks": 13
@@ -69,6 +65,10 @@
     {
       "weekStart": "2026-11-28",
       "clicks": 22
+    },
+    {
+      "weekStart": "2026-12-05",
+      "clicks": 33
     }
   ],
   "caseStudy": {

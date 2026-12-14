@@ -12,6 +12,7 @@ import { RiskReversal } from "@/components/services/RiskReversal";
 import { WhoForGrid } from "@/components/services/WhoForGrid";
 import { CitationChecklist } from "@/components/services/CitationChecklist";
 import { CaseStudyCard } from "@/components/services/CaseStudyCard";
+import { ReadingCaseProof } from "@/components/reading-case-proof";
 import { StatsBar } from "@/components/services/StatsBar";
 import { CoverageMap } from "@/components/services/CoverageMap";
 import { ServiceMiniCta } from "@/components/services/ServiceMiniCta";
@@ -751,6 +752,7 @@ function buildSections(
     [pos.statsBar]: (
       <>
         {slug !== "seo-training" && <StatsBar />}
+        {slug === "seo-consultant-reading" && <ReadingCaseProof />}
         {coverageMap && (
           <CoverageMap caption={COVERAGE_MAP_CAPTIONS[slug] ?? DEFAULT_COVERAGE_MAP_CAPTION} />
         )}

@@ -19,7 +19,7 @@ export function generateMetadata() {
   return buildMetadata({
     title: "AI Visibility Consultant UK | Evidence-Led AI Search Strategy",
     description:
-      "Independent AI visibility consultant for UK businesses. The £795 fixed-fee audit measures how ChatGPT answers your buyers' questions, with no invented stats. Fractional support from £1,500 a month.",
+      "Independent AI visibility consultant for UK businesses. A £795 fixed-fee audit of how ChatGPT answers your buyers' questions, then fractional support if needed.",
     path: "/ai-visibility-consultant",
   });
 }

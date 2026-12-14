@@ -19,7 +19,7 @@ export function generateMetadata() {
   return buildMetadata({
     title: "AI Visibility Consultant UK | Evidence-Led AI Search Strategy",
     description:
-      "Independent AI visibility consultant for UK businesses. Evidence-led AI search strategy, honest measurement across ChatGPT, Perplexity and Google AI Overviews, no invented stats. Fixed-fee audit or fractional support.",
+      "Independent AI visibility consultant for UK businesses. The £795 fixed-fee audit measures how ChatGPT answers your buyers' questions, with no invented stats. Fractional support from £1,500 a month.",
     path: "/ai-visibility-consultant",
   });
 }
@@ -27,7 +27,7 @@ export function generateMetadata() {
 const FAQS = [
   {
     q: "What does an AI visibility consultant actually do?",
-    a: "An AI visibility consultant measures how a business currently appears when people ask ChatGPT, Claude, Perplexity or Google's AI Overviews questions in its market, identifies the technical and entity gaps stopping it being cited, and builds a plan to close them. That covers AI crawler access, structured data, entity signals and the third-party sources these systems actually cite from.",
+    a: "An AI visibility consultant measures how a business currently appears when people ask AI assistants questions in its market, works out what may be stopping it being cited, and builds a plan to close the gaps. That covers search access for AI crawlers, consistent business information and the third-party sources the assistant cites. My fixed-fee audit measures ChatGPT only. Other assistants are not part of the audit; ask if you need them scoped.",
   },
   {
     q: "Who is this for?",
@@ -35,7 +35,7 @@ const FAQS = [
   },
   {
     q: "How is this different from an AI visibility tool or checker?",
-    a: "Free and low-cost checkers return a single-run score. AI answers vary between runs, so a single number is noise dressed up as a metric. Consulting engagements here measure across repeated runs and report the variance honestly, and go further than any automated tool by reviewing the technical access, entity data and citation sources behind the numbers.",
+    a: "Free and low-cost checkers return a single-run score. AI answers vary between runs, so a single number is noise dressed up as a metric. The audit asks ChatGPT each buyer question three times, counts mentions, citations and recommendations separately, and records the sources cited and any search access problems behind the numbers.",
   },
   {
     q: "What do I get that a generalist SEO agency does not offer?",
@@ -43,7 +43,7 @@ const FAQS = [
   },
   {
     q: "What does an engagement look like?",
-    a: "Most businesses start with the fixed-fee AI Visibility Audit: a board-ready measurement of current AI presence, a technical and entity review, a competitor benchmark, and a prioritised plan, delivered in 2 weeks. From there, some businesses implement independently and some move to fractional support to execute the plan.",
+    a: "Most businesses start with the £795 fixed-fee AI Visibility Audit: 20 agreed buyer questions asked of ChatGPT three times each (60 answers), a benchmark against two competitors, a ranked list of the top ten fixes, the raw answer sheet and a walkthrough call, delivered in 2 weeks. The audit covers ChatGPT only. From there, some businesses implement independently and some move to fractional support from £1,500 per month, with the audit fee credited against the first month and no minimum contract.",
   },
   {
     q: "Do you work with agencies or as a sub-contractor?",
@@ -59,7 +59,7 @@ const PAGE_SCHEMA = {
       "@id": "https://sunnypatel.co.uk/ai-visibility-consultant/#service",
       name: "AI Visibility Consulting",
       description:
-        "Independent AI visibility consulting for UK businesses: evidence-led measurement of AI search presence across ChatGPT, Claude, Perplexity and Google AI Overviews, technical and entity review, and a prioritised plan.",
+        "Independent AI visibility consulting for UK businesses. The fixed-fee AI Visibility Audit measures how ChatGPT answers 20 agreed buyer questions (60 answers), benchmarks two competitors and ranks the top ten fixes. Other assistants are not part of the audit.",
       url: "https://sunnypatel.co.uk/ai-visibility-consultant/",
       provider: { "@id": "https://sunnypatel.co.uk/#person" },
       areaServed: { "@type": "Country", name: "United Kingdom" },
@@ -96,7 +96,7 @@ const DIFFERENTIATORS = [
     icon: Target,
     title: "Versus DIY tools",
     detail:
-      "Free checkers give you a single-run score and stop there. This work measures across repeated runs, reports the variance, and explains why a result changed, then fixes the technical and entity gaps causing it.",
+      "Free checkers give you a single-run score and stop there. This work measures across repeated runs and reports the variance, then gives you a ranked list of fixes. Implementation is a separate scope.",
   },
   {
     icon: Users,
@@ -170,10 +170,9 @@ export default function AiVisibilityConsultantPage() {
               An AI visibility consultant who shows you the evidence, not a score
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              Independent AI search consulting for UK businesses: how you appear to
-              ChatGPT, Claude, Perplexity and Google&apos;s AI Overviews, measured
-              honestly and explained clearly, with a plan you can hand to your own team
-              or have built for you.
+              Independent AI search consulting for UK businesses: how you appear in
+              ChatGPT answers, measured honestly and explained clearly, with a ranked
+              plan you can hand to your own team or have built for you.
             </p>
 
             {/* Trust badges */}
@@ -215,11 +214,12 @@ export default function AiVisibilityConsultantPage() {
             <div className="space-y-4 text-base leading-relaxed text-muted-foreground">
               <p>
                 An AI visibility consultant measures how your business currently appears
-                when people ask ChatGPT, Claude, Perplexity or Google&apos;s AI Overviews
-                questions in your market, then works out why. That means checking whether
-                AI crawlers can actually read your site, whether your structured data and
-                entity signals give AI systems enough to verify who you are, and which
-                third-party sources these systems cite from in your category.
+                when people ask an AI assistant questions in your market, then works out
+                what may be behind it. That means checking whether AI crawlers can
+                actually read your site, whether your business information is consistent
+                enough to verify, and which third-party sources the assistant cites in
+                your category. The fixed-fee audit measures ChatGPT only. Other assistants
+                are not part of the audit; ask if you need them scoped.
               </p>
               <p>
                 The output is not a single score. It is a documented, evidence-based view
@@ -320,10 +320,12 @@ export default function AiVisibilityConsultantPage() {
                 <Link href="/ai-visibility/" className="text-brand hover:underline">
                   AI Visibility Audit
                 </Link>
-                : a fixed-fee, board-ready measurement of your current AI search
-                presence, delivered in 2 weeks with a leadership walkthrough call. From
-                there, the plan is yours to implement, or fractional support is available
-                to carry it out.
+                : a £795 fixed-fee measurement of how ChatGPT answers your buyers'
+                questions, delivered in 2 weeks with a walkthrough call. It covers
+                ChatGPT only. From there, the plan is yours to implement, or fractional
+                support is available from £1,500 per month, with the audit fee credited
+                against your first month and no minimum contract. Neither fee guarantees
+                that an assistant will cite or recommend your business.
               </p>
               <p>
                 Not sure an audit is the right first step? The{" "}
@@ -390,7 +392,7 @@ export default function AiVisibilityConsultantPage() {
         <div id="book">
           <ServiceInlineForm
             ctaTitle="Request Your AI Visibility Consultation"
-            ctaSubtitle="Tell me your company website and the market you compete in. I will come prepared with an initial view of how you currently appear to AI assistants."
+            ctaSubtitle="Tell me your company website and the market you compete in. I will come prepared with an initial view of how you currently appear in ChatGPT."
           />
         </div>
 

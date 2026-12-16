@@ -104,9 +104,27 @@
         {
           "when": "2026-11-24T15:03:11+00:00",
           "text": "Preannounced the December 2026 core update, which focuses on multiple improvements to how our systems understand and rank relevant content (including for longer and more complex questions), as well as improving personalized results for people who have personalization turned on. This core update applies to all locations and languages where Google Search is available, and our guidance about general core updates applies. This update is scheduled to be released in December 2026."
+        },
+        {
+          "when": "2026-12-16T16:35:47+00:00",
+          "text": "Released the December 2026 core update on December 2, 2026. This core update applies to all locations and languages where Google Search is available. Our guidance about general core updates applies. The rollout may take up to 3 weeks to complete."
         }
       ],
       "news": [
+        {
+          "source": "Search Engine Roundtable",
+          "title": "Google December 2026 Core Update Began Rolling Out Two Weeks Ago",
+          "url": "https://www.seroundtable.com/google-december-2026-core-update-42666.html",
+          "date": "2026-12-16",
+          "summary": "Google has officially started rolling out the pre-announced December 2026 core update two weeks ago on December 2, 2026 and didn't tell us."
+        },
+        {
+          "source": "Search Engine Journal",
+          "title": "Google’s December Core Update Rolling Out. It Started On Dec. 2",
+          "url": "https://www.searchenginejournal.com/google-december-2026-core-update-rollout/601825/",
+          "date": "2026-12-16",
+          "summary": "Google says its latest core update has been rolling out since early December and may take up to three weeks to finish."
+        },
         {
           "source": "Search Engine Journal",
           "title": "Publisher Traffic During Google’s November Core Update - U.K. State Of Publishing 2026",
@@ -148,23 +166,27 @@
           "url": "https://www.searchenginejournal.com/seo-pulse-core-updates-ranking-feedback-google-agent-wordpress/599171/",
           "date": "2026-11-28",
           "summary": "This week’s SEO Pulse covers Google’s core updates and ranking feedback, Google-Agent access, WordPress’s shrinking share, and Salesforce’s take on SEO."
-        },
-        {
-          "source": "Search Engine Roundtable",
-          "title": "Search News Buzz Video Recap: Google November Core Update, December Core Preannounced, Search Ranking Hub, Google StarSearch & Search Ad News",
-          "url": "https://www.seroundtable.com/video-11-2273-2026-42627.html",
-          "date": "2026-11-27",
-          "summary": "This week, we covered the completion of the Google November 2026 core update and then were hit by a surprise, preannounced Google December 2026 core update; no, it is not live yet."
-        },
-        {
-          "source": "Search Engine Roundtable",
-          "title": "Google December 2026 Core Update Preannounced - Complex Queries & Personalization",
-          "url": "https://www.seroundtable.com/google-december-2026-core-update-42615.html",
-          "date": "2026-11-24",
-          "summary": "Google has preannounced the December 2026 core update, which is new for Google. The December 2026 core update is not live yet, but it will be live sometime in December."
         }
       ],
       "community": [
+        {
+          "source": "Bluesky",
+          "author": "Barry Schwartz",
+          "handle": "rustybrick.com",
+          "url": "https://bsky.app/profile/rustybrick.com/post/3n4sfw75ks32s",
+          "date": "2026-12-16",
+          "text": "The Google December 2026 core update began rolling out two weeks ago on December 2nd and just told us now",
+          "likes": 4
+        },
+        {
+          "source": "Bluesky",
+          "author": "Barry Schwartz",
+          "handle": "rustybrick.com",
+          "url": "https://bsky.app/profile/rustybrick.com/post/3n4s3dofuvkph",
+          "date": "2026-12-16",
+          "text": "Google Search volatility is still pretty heated - maybe Google is testing core update related changes before releasing the December core update? Maybe?",
+          "likes": 0
+        },
         {
           "source": "Bluesky",
           "author": "Glenn Gabe",
@@ -217,24 +239,6 @@
           "url": "https://bsky.app/profile/glenngabe.bsky.social/post/3n3cvdlkkbs26",
           "date": "2026-11-27",
           "text": "The one that sticks out, and possibly the only other pre-announced core update, was the July 2021 core update. Google said some of the June update wasn't ready & would roll out w/the July 2021 core update.",
-          "likes": 2
-        },
-        {
-          "source": "Bluesky",
-          "author": "Barry Schwartz",
-          "handle": "rustybrick.com",
-          "url": "https://bsky.app/profile/rustybrick.com/post/3n35gf2ve4cgl",
-          "date": "2026-11-25",
-          "text": "social on the Google search ranking hub, @gregfinn.bsky.social on how to rank in AI Mode and AI Overviews and @themarketinganu.bsky.social Google Ads hack and more",
-          "likes": 0
-        },
-        {
-          "source": "Bluesky",
-          "author": "Barry Schwartz",
-          "handle": "rustybrick.com",
-          "url": "https://bsky.app/profile/rustybrick.com/post/3n32x6wbflh24",
-          "date": "2026-11-24",
-          "text": "Google preannounced the December 2026 core update but we don't know when it will launch exactly - here is what we do know.",
           "likes": 2
         }
       ]
@@ -498,7 +502,7 @@
     "https://bsky.app/profile/glenngabe.bsky.social/post/3n254iceebk2r",
     "https://bsky.app/profile/lilyray.nyc/post/3mzy52ldzg22a"
   ],
-  "checkedAt": "2026-12-16T02:29:25.576Z",
-  "changedAt": "2026-12-16T02:29:25.576Z",
+  "checkedAt": "2026-12-16T17:25:51.005Z",
+  "changedAt": "2026-12-16T17:25:51.005Z",
   "statusChangedAt": "2026-12-09T21:25:24.028Z"
 }

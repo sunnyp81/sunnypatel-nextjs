@@ -1,3 +1,4 @@
+import { PUBLIC_IDENTITY } from "@/data/public-identity";
 import { BERKSHIRE_TOWNS } from "@/data/berkshire-towns";
 import { BUYER_TOOLS, type BuyerTool } from "@/data/buyer-tools";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from "@/lib/metadata";
@@ -439,23 +440,12 @@ export function personSchema() {
   return {
     "@type": "Person",
     "@id": `${SITE_URL}/#person`,
-    name: "Sunny Patel",
-    description:
-      "Sunny Patel is an SEO consultant and AI strategist based in Reading, Berkshire, specialising in semantic SEO, topical authority, and AI search optimisation for UK businesses. 16+ years of experience building and ranking content sites.",
-    jobTitle: "SEO Consultant & AI Strategist",
+    name: PUBLIC_IDENTITY.name,
+    description: PUBLIC_IDENTITY.description,
+    jobTitle: PUBLIC_IDENTITY.role,
     url: SITE_URL,
-    sameAs: [
-      "https://www.linkedin.com/in/sunny-patel-co-uk/",
-      "https://clutch.co/profile/sunny-patel",
-      "https://maps.google.com/?cid=2292818604572155987",
-      "https://github.com/sunnyp81",
-      "https://theorg.com/org/sunnypatel-co-uk",
-      "https://www.facebook.com/profile.php?id=61594791483419",
-      // Add these when live:
-      // "https://www.bark.com/en/gb/...",        ← create at bark.com
-      // "https://www.yell.com/biz/...",          ← create at yell.com/add-your-business
-      // "https://www.designrush.com/agency/...", ← check submission status
-    ],
+    mainEntityOfPage: { "@id": `${PUBLIC_IDENTITY.about}#profile` },
+    sameAs: PUBLIC_IDENTITY.personalProfiles.map(({ url }) => url),
     hasOccupation: {
       "@type": "Occupation",
       name: "SEO Consultant",
@@ -548,11 +538,12 @@ export function personSchema() {
       },
     ],
     workLocation: {
-      "@type": "AdministrativeArea",
-      name: "Berkshire",
+      "@type": "City",
+      name: "Reading",
       containedInPlace: {
-        "@type": "Country",
-        name: "United Kingdom",
+        "@type": "AdministrativeArea",
+        name: "Berkshire",
+        containedInPlace: { "@type": "Country", name: "United Kingdom" },
       },
     },
     areaServed: {
@@ -590,13 +581,7 @@ export function organizationSchema() {
     url: SITE_URL,
     logo: `${SITE_URL}/images/logo.png`,
     founder: { "@id": `${SITE_URL}/#person` },
-    sameAs: [
-      "https://www.linkedin.com/in/sunny-patel-co-uk/",
-      "https://maps.google.com/?cid=2292818604572155987",
-      "https://theorg.com/org/sunnypatel-co-uk",
-      "https://www.facebook.com/profile.php?id=61594791483419",
-      "https://clutch.co/profile/sunny-patel",
-    ],
+    sameAs: [...PUBLIC_IDENTITY.businessProfiles],
     knowsAbout: Object.entries(TOPICS).map(([key, t]) => ({
       "@type": "DefinedTerm",
       "@id": topicId(key),
@@ -654,16 +639,7 @@ export function localBusinessSchema() {
     url: SITE_URL,
     email: "hello@sunnypatel.co.uk",
     telephone: "+447305523333",
-    sameAs: [
-      "https://www.linkedin.com/in/sunny-patel-co-uk/",
-      "https://maps.google.com/?cid=2292818604572155987",
-      "https://theorg.com/org/sunnypatel-co-uk",
-      "https://www.facebook.com/profile.php?id=61594791483419",
-      "https://clutch.co/profile/sunny-patel",
-      "https://www.hotfrog.co.uk/company/AEEx5NuefWmcqrDQhwUeLQ/sunny-patel/reading/internet-access",
-      "https://directory.getsurrey.co.uk/company/b5c3c72b94c4d07cd7d65ab591a0c867",
-      "https://directory.getwestlondon.co.uk/company/b5c3c72b94c4d07cd7d65ab591a0c867",
-    ],
+    sameAs: [...PUBLIC_IDENTITY.businessProfiles],
     areaServed: [
       { "@type": "Country", name: "United Kingdom" },
       { "@type": "AdministrativeArea", name: "Berkshire" },

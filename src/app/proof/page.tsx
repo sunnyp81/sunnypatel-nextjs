@@ -68,6 +68,9 @@ export default function ProofPage() {
         <div className="relative pb-16 pt-32">
           <div className="mx-auto max-w-3xl px-6">
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Proof" }]} />
+      <p className="mt-3 text-sm text-muted-foreground">
+        <Link href="/about/#verify" className="text-brand-ink underline underline-offset-4">About the author and how to verify my work</Link>
+      </p>
       <p className="mb-3 mt-4 text-xs font-semibold uppercase tracking-widest text-brand-ink">
         Radical transparency
       </p>

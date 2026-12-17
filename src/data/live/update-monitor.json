@@ -1,6 +1,80 @@
 {
   "updates": [
     {
+      "id": "fU879N8NogSGvAqh2dqp",
+      "name": "January 2027 core update",
+      "type": "core",
+      "start": "2026-12-16T18:00:00+00:00",
+      "end": null,
+      "status": "rolling-out",
+      "url": "https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp",
+      "googleNotes": [
+        {
+          "when": "2026-12-16T22:51:05+00:00",
+          "text": "Preannounced the January 2027 core update, which focuses on improving how our systems evaluate content, including freshness, especially when people ask longer, more complex questions. This core update applies to all locations and languages where Google Search is available, and our guidance about general core updates applies. This update is scheduled to be released in January 2027."
+        }
+      ],
+      "news": [
+        {
+          "source": "Search Engine Roundtable",
+          "title": "Google January 2027 Core Update Preannounced - Freshness, Longer Complex Queries",
+          "url": "https://www.seroundtable.com/google-preannounces-january-2027-core-update-42786.html",
+          "date": "2026-12-16",
+          "summary": "Google has just pre-announced the January 2027 core update, saying this core update will roll out sometime in January 2027."
+        },
+        {
+          "source": "Search Engine Roundtable",
+          "title": "Google December 2026 Core Update Began Rolling Out Two Weeks Ago",
+          "url": "https://www.seroundtable.com/google-december-2026-core-update-42666.html",
+          "date": "2026-12-16",
+          "summary": "Google has officially started rolling out the pre-announced December 2026 core update two weeks ago on December 2, 2026 and didn't tell us."
+        },
+        {
+          "source": "Search Engine Journal",
+          "title": "Google Announces January Core Update With December’s Still Rolling Out",
+          "url": "https://www.searchenginejournal.com/google-january-2027-core-update/601905/",
+          "date": "2026-12-16",
+          "summary": "Google has scheduled its next core update before the current rollout ends. The next one focuses on how Google evaluates content, including freshness."
+        },
+        {
+          "source": "Search Engine Journal",
+          "title": "Google’s December Core Update Rolling Out. It Started On Dec. 2",
+          "url": "https://www.searchenginejournal.com/google-december-2026-core-update-rollout/601825/",
+          "date": "2026-12-16",
+          "summary": "Google says its latest core update has been rolling out since early December and may take up to three weeks to finish."
+        }
+      ],
+      "community": [
+        {
+          "source": "Bluesky",
+          "author": "Barry Schwartz",
+          "handle": "rustybrick.com",
+          "url": "https://bsky.app/profile/rustybrick.com/post/3n4t3reavt226",
+          "date": "2026-12-16",
+          "text": "Google preannounced the January 2027 core update which focuses on improving how its systems evaluate content, including freshness, especially when people ask longer, more complex questions",
+          "likes": 1
+        },
+        {
+          "source": "Bluesky",
+          "author": "Barry Schwartz",
+          "handle": "rustybrick.com",
+          "url": "https://bsky.app/profile/rustybrick.com/post/3n4sfw75ks32s",
+          "date": "2026-12-16",
+          "text": "The Google December 2026 core update began rolling out two weeks ago on December 2nd and just told us now",
+          "likes": 8
+        },
+        {
+          "source": "Bluesky",
+          "author": "Barry Schwartz",
+          "handle": "rustybrick.com",
+          "url": "https://bsky.app/profile/rustybrick.com/post/3n4s3dofuvkph",
+          "date": "2026-12-16",
+          "text": "Google Search volatility is still pretty heated - maybe Google is testing core update related changes before releasing the December core update? Maybe?",
+          "likes": 1
+        }
+      ]
+    },
+    {
       "id": "heo3hA3QQ3rnMjqxFW5z",
       "name": "December 2026 spam update",
       "type": "spam",
@@ -502,7 +576,7 @@
     "https://bsky.app/profile/glenngabe.bsky.social/post/3n254iceebk2r",
     "https://bsky.app/profile/lilyray.nyc/post/3mzy52ldzg22a"
   ],
-  "checkedAt": "2026-12-16T17:25:51.005Z",
-  "changedAt": "2026-12-16T17:25:51.005Z",
-  "statusChangedAt": "2026-12-09T21:25:24.028Z"
+  "checkedAt": "2026-12-17T00:23:04.978Z",
+  "changedAt": "2026-12-17T00:23:04.978Z",
+  "statusChangedAt": "2026-12-17T00:23:04.978Z"
 }

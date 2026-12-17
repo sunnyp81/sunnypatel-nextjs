@@ -10,8 +10,10 @@ type Update = {
   id: string;
   name: string;
   type: string;
-  start: string;
+  announced: string;
+  start: string | null;
   end: string | null;
+  expectedDays: number | null;
   status: string;
   url: string;
   googleNotes: { when: string; text: string }[];
@@ -19,8 +21,12 @@ type Update = {
   community: CommunityItem[];
 };
 
+type Released = Update & { start: string };
+
 const DAY = 86400000;
 const updates = monitor.updates as Update[];
+// Scheduled updates have been announced but have no start date yet.
+const released = updates.filter((u): u is Released => u.start !== null);
 const trackerById = new Map(tracker.updates.map((u) => [u.url.split("/").pop(), u]));
 
 const TYPE_LABEL: Record<string, string> = { core: "Core", spam: "Spam", discover: "Discover", other: "Other" };
@@ -30,16 +36,24 @@ function day(iso: string, withYear = true) {
 }
 
 function stamp(iso: string) {
+  if (iso.length === 10) return day(iso);
   const d = new Date(iso);
   return `${day(iso)}, ${d.toISOString().slice(11, 16)} UTC`;
 }
 
-const lengthDays = (u: Update) => (u.end ? Math.max(1, Math.round((Date.parse(u.end) - Date.parse(u.start)) / DAY)) : null);
-const expectedEnd = (u: Update) => new Date(Date.parse(u.start) + 14 * DAY).toISOString();
+const lengthDays = (u: Released) => (u.end ? Math.max(1, Math.round((Date.parse(u.end) - Date.parse(u.start)) / DAY)) : null);
+const expectedEnd = (u: Released) => new Date(Date.parse(u.start) + (u.expectedDays ?? 14) * DAY).toISOString();
+const estimate = (days: number) => (days % 7 ? `${days} days` : days === 7 ? "1 week" : `${days / 7} weeks`);
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
+function lengthLabel(u: Update) {
+  if (!u.start) return "Not started";
+  const n = lengthDays(u as Released);
+  return n ? `${n} day${n === 1 ? "" : "s"}` : "Ongoing";
+}
+
 function current() {
-  return updates.find((u) => u.status === "rolling-out") ?? updates[0];
+  return released.find((u) => u.status === "rolling-out") ?? released[0];
 }
 
 function StatusBadge({ u }: { u: Update }) {
@@ -47,7 +61,7 @@ function StatusBadge({ u }: { u: Update }) {
   return (
     <span className={live ? styles.badgeLive : styles.badgeDone}>
       <span aria-hidden="true" className={styles.dot} />
-      {live ? "Rolling out" : "Rollout complete"}
+      {live ? "Rolling out" : u.status === "scheduled" ? "Scheduled" : "Rollout complete"}
     </span>
   );
 }
@@ -56,7 +70,7 @@ function StatusBadge({ u }: { u: Update }) {
 export function UpdateMonitorLead() {
   const u = current();
   const live = u.status === "rolling-out";
-  const coreLengths = updates.filter((x) => x.type === "core" && x.end).slice(0, 3).map(lengthDays) as number[];
+  const coreLengths = released.filter((x) => x.type === "core" && x.end).slice(0, 3).map(lengthDays) as number[];
   const note = u.googleNotes.at(-1);
 
   return (
@@ -76,7 +90,11 @@ export function UpdateMonitorLead() {
             <dt>{live ? "Google says" : "Finished"}</dt>
             <dd>
               {live ? (
-                <>Up to 2 weeks (my estimate: about <time dateTime={expectedEnd(u)}>{day(expectedEnd(u), false)}</time>)</>
+                u.expectedDays ? (
+                  <>Up to {estimate(u.expectedDays)} (so by about <time dateTime={expectedEnd(u)}>{day(expectedEnd(u), false)}</time>)</>
+                ) : (
+                  "No end date given"
+                )
               ) : (
                 <><time dateTime={u.end!}>{day(u.end!)}</time> ({lengthDays(u)} days)</>
               )}
@@ -87,7 +105,7 @@ export function UpdateMonitorLead() {
             <dd>{coreLengths.join(", ")} days</dd>
           </div>
         </dl>
-        {live ? <RolloutProgress start={u.start} /> : null}
+        {live ? <RolloutProgress start={u.start} expectedDays={u.expectedDays} /> : null}
         {note ? (
           <blockquote className={styles.google}>
             <p>&ldquo;{note.text}&rdquo;</p>
@@ -118,11 +136,11 @@ export function UpdateMonitorLead() {
 
 /** Rollout ribbon: each update as a bar on a 12-month line, linking to its row in the log. */
 function Ribbon() {
-  const latest = Date.parse(updates[0].start);
+  const latest = Date.parse(released[0].start);
   const to = latest + 35 * DAY;
   const from = to - 395 * DAY;
   const span = to - from;
-  const shown = updates.filter((u) => Date.parse(u.end ?? expectedEnd(u)) >= from).slice().reverse();
+  const shown = released.filter((u) => Date.parse(u.end ?? expectedEnd(u)) >= from).slice().reverse();
   const lanes: number[] = [];
   const bars = shown.map((u) => {
     const s = Math.max(Date.parse(u.start), from);
@@ -163,7 +181,7 @@ function Ribbon() {
         <span><i className={styles.keyCore} aria-hidden="true" /> Core</span>
         <span><i className={styles.keySpam} aria-hidden="true" /> Spam</span>
         <span><i className={styles.keyOther} aria-hidden="true" /> Other</span>
-        <span><i className={styles.keyLive} aria-hidden="true" /> Still rolling out (Google&rsquo;s 2-week estimate)</span>
+        <span><i className={styles.keyLive} aria-hidden="true" /> Still rolling out (length is Google&rsquo;s estimate)</span>
       </p>
     </figure>
   );
@@ -216,7 +234,7 @@ export function UpdateMonitorBody() {
         <Coverage u={u} />
         {recent.map((r) => (
           <div key={r.id}>
-            <h3 className={styles.prevTitle}>Earlier: {r.name}</h3>
+            <h3 className={styles.prevTitle}>{r.status === "scheduled" ? "Next" : "Earlier"}: {r.name}</h3>
             <Coverage u={r} />
           </div>
         ))}
@@ -249,9 +267,9 @@ export function UpdateMonitorBody() {
                       <a href={x.url} {...ext}>{x.name.replace(/^./, (c) => c.toUpperCase())}</a>
                       <span className={styles.rowType}>{TYPE_LABEL[x.type] ?? "Other"}</span>
                     </th>
-                    <td data-label="Started"><time dateTime={x.start}>{day(x.start)}</time></td>
+                    <td data-label="Started">{x.start ? <time dateTime={x.start}>{day(x.start)}</time> : <>Not yet (announced <time dateTime={x.announced}>{day(x.announced)}</time>)</>}</td>
                     <td data-label="Finished">{x.end ? <time dateTime={x.end}>{day(x.end)}</time> : <StatusBadge u={x} />}</td>
-                    <td data-label="Length">{x.end ? `${lengthDays(x)} day${lengthDays(x) === 1 ? "" : "s"}` : "Ongoing"}</td>
+                    <td data-label="Length">{lengthLabel(x)}</td>
                     <td data-label="My sites">
                       {t && t.n > 0 ? (
                         <a href="#update-tracker">{t.n} sites: {t.up20} up, {t.down20} down</a>

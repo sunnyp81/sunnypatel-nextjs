@@ -92,6 +92,11 @@ const REPORT_HERO_CONFIG: Record<
   },
 };
 
+// Link-preview image where it differs from the hero. JPG is safer than WebP for LinkedIn previews.
+const SHARE_IMAGE: Record<string, string> = {
+  "google-core-update-reporting-dates": "/images/blog/share-google-core-update-reporting-dates.jpg",
+};
+
 export async function generateStaticParams() {
   const slugs = await reader.collections.blog.list();
   return slugs.map((slug) => ({ slug }));
@@ -108,7 +113,7 @@ export async function generateMetadata({
   return buildMetadata({
     title: post.metaTitle || post.title,
     description: post.description,
-    ogImage: post.ogImage,
+    ogImage: SHARE_IMAGE[slug] ?? post.ogImage,
     path: `/blog/${slug}`,
     type: "article",
     articleMeta: {

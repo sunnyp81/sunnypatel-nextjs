@@ -257,18 +257,6 @@ export function RelatedServices({
           );
         })}
       </div>
-      <div className="mt-4 rounded-xl border border-brand/15 bg-brand/[0.03] p-4">
-        <Link
-          href="/tools/"
-          className="group flex items-center justify-between"
-        >
-          <div>
-            <p className="text-sm font-medium text-foreground">Try my free SEO tools</p>
-            <p className="text-xs text-muted-foreground">Website grader, speed checker, keyword scraper and other practical checks. No sign-up required.</p>
-          </div>
-          <ArrowRight className="h-4 w-4 flex-shrink-0 text-brand-ink transition-transform group-hover:translate-x-1" />
-        </Link>
-      </div>
     </div>
   );
 }

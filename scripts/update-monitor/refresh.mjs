@@ -69,15 +69,39 @@ export function typeOf(name) {
 
 const isoDate = (s) => (s ? new Date(s).toISOString().slice(0, 10) : null);
 
+const NUMBERS = { a: 1, one: 1, two: 2, three: 3, four: 4 };
+
+// Days in Google's stated rollout estimate ("may take up to 3 weeks"), or null when it gives no number.
+export function estimateDays(text = "") {
+  const m = text.match(/\bup to (a|one|two|three|four|\d+) (day|week)s?\b/i);
+  if (!m) return null;
+  return (NUMBERS[m[1].toLowerCase()] ?? Number(m[1])) * (m[2].toLowerCase() === "week" ? 7 : 1);
+}
+
+// Google opens the incident when it preannounces an update, so `begin` is then the notice, not the rollout.
+function rollout(i, updates) {
+  const released = updates.find((u) => /^\s*Released\b/i.test(u.text));
+  const preannounced = updates.some((u) => /^\s*Preannounced\b/i.test(u.text));
+  const expectedDays = estimateDays(released?.text);
+  if (!preannounced) return { start: i.begin, expectedDays, status: i.end ? "complete" : "rolling-out" };
+  if (!released) return { start: i.end ? i.begin : null, expectedDays, status: i.end ? "complete" : "scheduled" };
+  const stated = released.text.match(/\bon ([A-Z][a-z]+ \d{1,2}, \d{4})/)?.[1];
+  const start = stated ? new Date(`${stated} UTC`).toISOString().slice(0, 10) : released.when;
+  return { start, expectedDays, status: i.end ? "complete" : "rolling-out" };
+}
+
 export function normaliseIncident(i) {
   const updates = [...(i.updates ?? [])].sort((a, b) => a.when.localeCompare(b.when));
+  const { start, expectedDays, status } = rollout(i, updates);
   return {
     id: i.id,
     name: clean(i.external_desc),
     type: typeOf(i.external_desc),
-    start: i.begin,
+    announced: i.begin,
+    start,
     end: i.end ?? null,
-    status: i.end ? "complete" : "rolling-out",
+    expectedDays,
+    status,
     url: `https://status.search.google.com/${i.uri}`,
     googleNotes: updates.map((u) => ({ when: u.when, text: clean(u.text).replace(/\s*https?:\/\/\S+/g, "").replace(/\s+([.,])/g, "$1") })),
   };
@@ -109,13 +133,17 @@ export function matchUpdate(item, updates, now = Date.now()) {
   if (item.kind === "news" && !/\bupdate\b|volatil|ranking/i.test(title)) return null;
   if (item.kind === "community" && (clean(item.text ?? "").length < 100 || /\bsponsored\b|#ad\b/i.test(hay))) return null;
   const inWindow = updates.filter((u) => {
-    const s = Date.parse(u.start) - PRE_DAYS * DAY;
+    const s = Date.parse(u.start ?? u.announced) - PRE_DAYS * DAY;
     const e = (u.end ? Date.parse(u.end) : now) + POST_DAYS * DAY;
     return t >= s && t <= e;
   });
-  const named = inWindow.find((u) => new RegExp(kindOf(u), "i").test(hay));
+  // "January core update" beats a bare "core update"; a scheduled update only matches by its month.
+  const byMonth = inWindow.find((u) => new RegExp(`\\b${u.name.split(" ")[0]} (\\d{4} )?(broad )?${kindOf(u)}`, "i").test(hay));
+  if (byMonth) return byMonth.id;
+  const released = inWindow.filter((u) => u.status !== "scheduled");
+  const named = released.find((u) => new RegExp(kindOf(u), "i").test(hay));
   if (named) return named.id;
-  if (item.kind === "news" && inWindow.length === 1 && LOOSE.test(title)) return inWindow[0].id;
+  if (item.kind === "news" && released.length === 1 && LOOSE.test(title)) return released[0].id;
   return null;
 }
 
@@ -184,7 +212,7 @@ export function validate(data) {
   walk(data, "$");
   if (!data.updates?.length) errors.push("no updates");
   for (const u of data.updates ?? []) {
-    if (!u.name || !u.start || !/^https:\/\/status\.search\.google\.com\//.test(u.url)) errors.push(`${u.id}: bad update`);
+    if (!u.name || !(u.start || (u.status === "scheduled" && u.announced)) || !/^https:\/\/status\.search\.google\.com\//.test(u.url)) errors.push(`${u.id}: bad update`);
     for (const i of [...(u.news ?? []), ...(u.community ?? [])]) {
       if (!/^https:\/\//.test(i.url) || /news\.google\.com/.test(i.url)) errors.push(`${u.id}: bad link ${i.url}`);
       if (!i.date || !(i.title || i.text)) errors.push(`${u.id}: empty item ${i.url}`);
@@ -206,17 +234,18 @@ async function main() {
 
   const byId = new Map(prev.updates.map((u) => [u.id, u]));
   for (const f of fresh) byId.set(f.id, { ...byId.get(f.id), ...f, news: byId.get(f.id)?.news ?? [], community: byId.get(f.id)?.community ?? [] });
-  const updates = [...byId.values()].sort((a, b) => b.start.localeCompare(a.start));
+  const updates = [...byId.values()].sort((a, b) => (b.start ?? b.announced).localeCompare(a.start ?? a.announced));
 
   const items = [...(await fetchNews(log)), ...(await fetchBluesky(log))];
   const now = Date.now();
+  const filed = new Set(updates.flatMap((u) => [...u.news, ...u.community]).map((x) => x.url));
   for (const item of items) {
-    if (!item.url.startsWith("https://") || blocked.has(item.url)) continue;
-    const id = matchUpdate(item, updates.filter((u) => u.status === "rolling-out" || now - Date.parse(u.end) < (POST_DAYS + 7) * DAY), now);
+    if (!item.url.startsWith("https://") || blocked.has(item.url) || filed.has(item.url)) continue;
+    const id = matchUpdate(item, updates.filter((u) => u.status !== "complete" || now - Date.parse(u.end) < (POST_DAYS + 7) * DAY), now);
     if (!id) continue;
     const u = updates.find((x) => x.id === id);
     const list = item.kind === "news" ? u.news : u.community;
-    if (list.some((x) => x.url === item.url)) continue;
+    filed.add(item.url);
     list.push(shape(item));
   }
   for (const u of updates) {
@@ -229,7 +258,7 @@ async function main() {
   if (errors.length) throw new Error(`Validation failed, file left unchanged:\n${errors.join("\n")}`);
 
   const changed = contentKey(next) !== contentKey(prev);
-  const statusChanged = JSON.stringify(prev.updates.map((u) => [u.id, u.status, u.end])) !== JSON.stringify(updates.map((u) => [u.id, u.status, u.end]));
+  const statusChanged = JSON.stringify(prev.updates.map((u) => [u.id, u.status, u.start, u.end])) !== JSON.stringify(updates.map((u) => [u.id, u.status, u.start, u.end]));
   if (changed) {
     next.changedAt = next.checkedAt;
     if (statusChanged) next.statusChangedAt = next.checkedAt;

@@ -12,6 +12,6 @@ export function trackerLastUpdated(slug: string, lastUpdated?: string | null): s
 }
 
 export function liveRankingUpdate(): { name: string; start: string } | null {
-  const u = (monitor.updates as { name: string; start: string; status: string }[]).find((x) => x.status === "rolling-out");
-  return u ? { name: u.name, start: u.start } : null;
+  const u = (monitor.updates as { name: string; start: string | null; status: string }[]).find((x) => x.status === "rolling-out");
+  return u?.start ? { name: u.name, start: u.start } : null;
 }

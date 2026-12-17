@@ -4,9 +4,9 @@
       "id": "fU879N8NogSGvAqh2dqp",
       "name": "January 2027 core update",
       "type": "core",
-      "start": "2026-12-16T18:00:00+00:00",
+      "start": null,
       "end": null,
-      "status": "rolling-out",
+      "status": "scheduled",
       "url": "https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp",
       "googleNotes": [
         {
@@ -23,25 +23,11 @@
           "summary": "Google has just pre-announced the January 2027 core update, saying this core update will roll out sometime in January 2027."
         },
         {
-          "source": "Search Engine Roundtable",
-          "title": "Google December 2026 Core Update Began Rolling Out Two Weeks Ago",
-          "url": "https://www.seroundtable.com/google-december-2026-core-update-42666.html",
-          "date": "2026-12-16",
-          "summary": "Google has officially started rolling out the pre-announced December 2026 core update two weeks ago on December 2, 2026 and didn't tell us."
-        },
-        {
           "source": "Search Engine Journal",
           "title": "Google Announces January Core Update With December’s Still Rolling Out",
           "url": "https://www.searchenginejournal.com/google-january-2027-core-update/601905/",
           "date": "2026-12-16",
           "summary": "Google has scheduled its next core update before the current rollout ends. The next one focuses on how Google evaluates content, including freshness."
-        },
-        {
-          "source": "Search Engine Journal",
-          "title": "Google’s December Core Update Rolling Out. It Started On Dec. 2",
-          "url": "https://www.searchenginejournal.com/google-december-2026-core-update-rollout/601825/",
-          "date": "2026-12-16",
-          "summary": "Google says its latest core update has been rolling out since early December and may take up to three weeks to finish."
         }
       ],
       "community": [
@@ -52,27 +38,11 @@
           "url": "https://bsky.app/profile/rustybrick.com/post/3n4t3reavt226",
           "date": "2026-12-16",
           "text": "Google preannounced the January 2027 core update which focuses on improving how its systems evaluate content, including freshness, especially when people ask longer, more complex questions",
-          "likes": 1
-        },
-        {
-          "source": "Bluesky",
-          "author": "Barry Schwartz",
-          "handle": "rustybrick.com",
-          "url": "https://bsky.app/profile/rustybrick.com/post/3n4sfw75ks32s",
-          "date": "2026-12-16",
-          "text": "The Google December 2026 core update began rolling out two weeks ago on December 2nd and just told us now",
-          "likes": 8
-        },
-        {
-          "source": "Bluesky",
-          "author": "Barry Schwartz",
-          "handle": "rustybrick.com",
-          "url": "https://bsky.app/profile/rustybrick.com/post/3n4s3dofuvkph",
-          "date": "2026-12-16",
-          "text": "Google Search volatility is still pretty heated - maybe Google is testing core update related changes before releasing the December core update? Maybe?",
-          "likes": 1
+          "likes": 3
         }
-      ]
+      ],
+      "announced": "2026-12-16T18:00:00+00:00",
+      "expectedDays": null
     },
     {
       "id": "heo3hA3QQ3rnMjqxFW5z",
@@ -164,13 +134,15 @@
           "text": "The fifth, yes FIFTH, spam update of the year. Again, that tells you something about the amount of spamming going on to game AI Search... Google said it could take up to two weeks to roll out, which would be 12/22-ish.",
           "likes": 2
         }
-      ]
+      ],
+      "announced": "2026-12-08T08:29:00+00:00",
+      "expectedDays": 7
     },
     {
       "id": "AXrqxXXdtSjj3672ux7X",
       "name": "December 2026 core update",
       "type": "core",
-      "start": "2026-11-24T15:02:00+00:00",
+      "start": "2026-12-02",
       "end": null,
       "status": "rolling-out",
       "url": "https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X",
@@ -315,7 +287,9 @@
           "text": "The one that sticks out, and possibly the only other pre-announced core update, was the July 2021 core update. Google said some of the June update wasn't ready & would roll out w/the July 2021 core update.",
           "likes": 2
         }
-      ]
+      ],
+      "announced": "2026-11-24T15:02:00+00:00",
+      "expectedDays": 21
     },
     {
       "id": "WLxcJyC6jMWMfryxsKMc",
@@ -377,7 +351,9 @@
           "text": "I explained the other day that based on the visibility tools being all over the place that GSC data would be the source of truth. Well, now we finally have enough data in GSC to see some clear surges and drops.",
           "likes": 1
         }
-      ]
+      ],
+      "announced": "2026-11-10T18:06:00+00:00",
+      "expectedDays": 14
     },
     {
       "id": "XhUDXP7A67iHCD2kmbVu",
@@ -398,7 +374,9 @@
         }
       ],
       "news": [],
-      "community": []
+      "community": [],
+      "announced": "2026-09-24T16:15:00+00:00",
+      "expectedDays": 14
     },
     {
       "id": "LEubPCm2octf2uMqCFKE",
@@ -419,7 +397,9 @@
         }
       ],
       "news": [],
-      "community": []
+      "community": [],
+      "announced": "2026-08-18T16:27:00+00:00",
+      "expectedDays": null
     },
     {
       "id": "YUX1peHev5a4fkxLDiUQ",
@@ -440,7 +420,9 @@
         }
       ],
       "news": [],
-      "community": []
+      "community": [],
+      "announced": "2026-06-24T16:00:00+00:00",
+      "expectedDays": null
     },
     {
       "id": "wdAXJk6LRRihEjpzEeWE",
@@ -461,7 +443,9 @@
         }
       ],
       "news": [],
-      "community": []
+      "community": [],
+      "announced": "2026-05-21T15:40:00+00:00",
+      "expectedDays": 14
     },
     {
       "id": "7eTbAa2jWdToLkraZj5y",
@@ -482,7 +466,9 @@
         }
       ],
       "news": [],
-      "community": []
+      "community": [],
+      "announced": "2026-03-27T09:00:00+00:00",
+      "expectedDays": 14
     },
     {
       "id": "VbnSXAH4SmEcxPtx4YSD",
@@ -503,7 +489,9 @@
         }
       ],
       "news": [],
-      "community": []
+      "community": [],
+      "announced": "2026-03-24T19:00:00+00:00",
+      "expectedDays": null
     },
     {
       "id": "mYbNTqV1ytDc2fA8hUz4",
@@ -524,7 +512,9 @@
         }
       ],
       "news": [],
-      "community": []
+      "community": [],
+      "announced": "2026-02-05T17:00:00+00:00",
+      "expectedDays": 14
     },
     {
       "id": "DsirqJ1gpPRgVQeccPRv",
@@ -545,7 +535,9 @@
         }
       ],
       "news": [],
-      "community": []
+      "community": [],
+      "announced": "2025-12-11T17:25:00+00:00",
+      "expectedDays": 21
     },
     {
       "id": "a7Aainy6E9rZsmfq82xt",
@@ -576,7 +568,7 @@
     "https://bsky.app/profile/glenngabe.bsky.social/post/3n254iceebk2r",
     "https://bsky.app/profile/lilyray.nyc/post/3mzy52ldzg22a"
   ],
-  "checkedAt": "2026-12-17T00:23:04.978Z",
-  "changedAt": "2026-12-17T00:23:04.978Z",
-  "statusChangedAt": "2026-12-17T00:23:04.978Z"
+  "checkedAt": "2026-12-17T10:45:54.385Z",
+  "changedAt": "2026-12-17T10:45:54.385Z",
+  "statusChangedAt": "2026-12-17T10:45:54.385Z"
 }

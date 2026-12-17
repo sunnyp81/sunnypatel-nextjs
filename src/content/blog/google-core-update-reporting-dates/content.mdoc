@@ -1,0 +1,32 @@
+If your Google clicks fell on 30 November, you can rule out the December core update as the cause of that drop. It started on **2 December**.
+
+My Google update tracker showed 24 November, the day Google announced it. If you used that date in a report, move the line on your chart. Google has also announced a January update, but it hasn't given a start day.
+
+## Four dates to mark on the chart
+
+1. **24 November 2026.** Google [announced the December core update](https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X). My tracker picked up the date Google opened the record.
+2. **2 December.** The December core update began.
+3. **8 to 9 December.** A separate [spam update](https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z) ran during the core update. If clicks fell that week, the dates alone can't tell you why.
+4. **16 December.** At 16:35 GMT Google confirmed the 2 December start. At 22:51 GMT it [announced the January 2027 core update](https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp).
+
+The wrong date would change my own figures. I count back 14 days from the start. Using 24 November gives me 10 to 23 November, when the [previous core update](https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc) was still rolling out.
+
+## How I'd check a drop in Search Console
+
+1. **Save the before week.** Use **25 November to 1 December**, the seven days before the rollout. The November update had just finished, and that week included Black Friday and Cyber Monday.
+2. **Wait for the after week.** December was still rolling out when I checked [Google's status feed](https://status.search.google.com/incidents.json) on 16 December. Google said it could take up to three weeks. Once Google gives a finish date, [wait at least a full week](https://developers.google.com/search/docs/ranking/core-updates). Compare the first seven complete days after that date with your before week.
+3. **Compare one page and one query.** In the [Search results report](https://support.google.com/webmasters/answer/7576553), choose **Web: text-based** and compare the two date ranges. Under **Pages**, select a URL that lost clicks. Open **Queries** and compare clicks, impressions and average position for the same term. Keep country and device filters the same.
+
+![Timeline from 24 November to 16 December 2026. The example drop on 30 November falls in the week before the 2 December rollout. The 8 to 9 December spam update falls inside it.](/images/blog/december-core-update-windows.svg)
+
+*Google Search Status Dashboard, checked 16 December 2026. The dot marks the example drop.*
+
+If your drop came after 2 December, check demand and tracking before you blame the update. Take a delivery page that got fewer impressions for “Black Friday delivery” after the sale, but held its position. I'd check whether fewer people searched for the term. If Search Console clicks held steady and only analytics sessions fell, I'd check the consent banner and tracking tag.
+
+## What I'd update before January
+
+Google says the January update will apply worldwide, in all languages. It mentions freshness, especially for longer, more complex questions. On 16 December there was no launch day, duration or impact to report.
+
+Suppose a buyer orders a sink at 6pm on Thursday and books a plumber for Friday. Your page promises next-day delivery on orders placed by 8pm. The warehouse now stops at 4pm. The sink misses dispatch and the buyer could end up paying for a second visit.
+
+I'd ring the warehouse, check the cut-off and correct it on the delivery page and at checkout. If 8pm is still right, I'd leave the page's date alone. Google already [looks for recent information when the query calls for it](https://developers.google.com/search/docs/ranking/ranking-systems-guide#freshness) and [advises against changing a page's date when the content hasn't really changed](https://developers.google.com/search/docs/fundamentals/creating-helpful-content).

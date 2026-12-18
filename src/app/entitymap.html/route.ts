@@ -11,7 +11,7 @@ function jsonLd(e: EntityMapEntity) {
   const ld = {
     "@context": "https://schema.org",
     "@type": LD_TYPE[e["@type"]] ?? "Thing",
-    "@id": `${SITE_URL}/entitymap.html#${e.entityId}`,
+    "@id": e["@type"] === "Person" ? `${SITE_URL}/#person` : `${SITE_URL}/entitymap.html#${e.entityId}`,
     name: e.name,
     description: e.description,
     ...(e.sameAs?.length ? { sameAs: e.sameAs } : {}),

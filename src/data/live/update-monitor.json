@@ -35,6 +35,15 @@
           "source": "Bluesky",
           "author": "Barry Schwartz",
           "handle": "rustybrick.com",
+          "url": "https://bsky.app/profile/rustybrick.com/post/3n4x2kfznu2i5",
+          "date": "2026-12-18",
+          "text": "SEO Video Recap covering the surprising Google December 2026 core update release, the preannouncement of the January 2026 core update, Google requiring sign in after page three of search results, Bing AI controls…",
+          "likes": 0
+        },
+        {
+          "source": "Bluesky",
+          "author": "Barry Schwartz",
+          "handle": "rustybrick.com",
           "url": "https://bsky.app/profile/rustybrick.com/post/3n4t3reavt226",
           "date": "2026-12-16",
           "text": "Google preannounced the January 2027 core update which focuses on improving how its systems evaluate content, including freshness, especially when people ask longer, more complex questions",
@@ -143,8 +152,8 @@
       "name": "December 2026 core update",
       "type": "core",
       "start": "2026-12-02",
-      "end": null,
-      "status": "rolling-out",
+      "end": "2026-12-18T10:10:00+00:00",
+      "status": "complete",
       "url": "https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X",
       "googleNotes": [
         {
@@ -154,9 +163,20 @@
         {
           "when": "2026-12-16T16:35:47+00:00",
           "text": "Released the December 2026 core update on December 2, 2026. This core update applies to all locations and languages where Google Search is available. Our guidance about general core updates applies. The rollout may take up to 3 weeks to complete."
+        },
+        {
+          "when": "2026-12-18T10:09:53+00:00",
+          "text": "The rollout was complete as of December 18, 2026. If you'd like to submit feedback on this update, include this hashtag in your submission: #December2026CoreUpdate."
         }
       ],
       "news": [
+        {
+          "source": "Search Engine Roundtable",
+          "title": "Google December 2026 Core Update Has Completed Rolling Out",
+          "url": "https://www.seroundtable.com/google-december-2026-core-update-done-42784.html",
+          "date": "2026-12-18",
+          "summary": "Google's December 2026 broad core update has officially completed rolling out. Google updated the Search status incident report to say this update completed on December 18, 2026 at 5:09 am ET."
+        },
         {
           "source": "Search Engine Roundtable",
           "title": "Google December 2026 Core Update Began Rolling Out Two Weeks Ago",
@@ -205,16 +225,27 @@
           "url": "https://www.seroundtable.com/google-search-ranking-volatility-calm-before-the-storm-42638.html",
           "date": "2026-11-29",
           "summary": "Google just completed the rollout of the Google November 2026 core update and then preannounced the December 2026 core update."
-        },
-        {
-          "source": "Search Engine Journal",
-          "title": "Core Updates, Ranking Feedback, Google-Agent & WordPress - SEO Pulse",
-          "url": "https://www.searchenginejournal.com/seo-pulse-core-updates-ranking-feedback-google-agent-wordpress/599171/",
-          "date": "2026-11-28",
-          "summary": "This week’s SEO Pulse covers Google’s core updates and ranking feedback, Google-Agent access, WordPress’s shrinking share, and Salesforce’s take on SEO."
         }
       ],
       "community": [
+        {
+          "source": "Bluesky",
+          "author": "Barry Schwartz",
+          "handle": "rustybrick.com",
+          "url": "https://bsky.app/profile/rustybrick.com/post/3n4wskygyo32i",
+          "date": "2026-12-18",
+          "text": "The Google December 2026 core update is now officially done rolling out - here is everything we know",
+          "likes": 1
+        },
+        {
+          "source": "Bluesky",
+          "author": "Glenn Gabe",
+          "handle": "glenngabe.bsky.social",
+          "url": "https://bsky.app/profile/glenngabe.bsky.social/post/3n4wt3bzfm22t",
+          "date": "2026-12-18",
+          "text": "Well, the December 2026 core update has completed. We just learned about the rollout two days ago... and that it actually started on 12/2... and now it's done already.",
+          "likes": 2
+        },
         {
           "source": "Bluesky",
           "author": "Barry Schwartz",
@@ -268,24 +299,6 @@
           "date": "2026-11-30",
           "text": "If you're interested in broad core updates, then grab a pot of coffee, some eggnog, and maybe some red bulls :) -> 'Twas The Core Before Core' - Google’s November 2026 Broad Core Update - Analysis, Findings, and Case…",
           "likes": 5
-        },
-        {
-          "source": "Bluesky",
-          "author": "Barry Schwartz",
-          "handle": "rustybrick.com",
-          "url": "https://bsky.app/profile/rustybrick.com/post/3n3heynjk5g2u",
-          "date": "2026-11-29",
-          "text": "Google Search ranking volatility calm before the storm - between the November and December core updates - this might be big and it is causing anxiety in the SEO industry...",
-          "likes": 3
-        },
-        {
-          "source": "Bluesky",
-          "author": "Glenn Gabe",
-          "handle": "glenngabe.bsky.social",
-          "url": "https://bsky.app/profile/glenngabe.bsky.social/post/3n3cvdlkkbs26",
-          "date": "2026-11-27",
-          "text": "The one that sticks out, and possibly the only other pre-announced core update, was the July 2021 core update. Google said some of the June update wasn't ready & would roll out w/the July 2021 core update.",
-          "likes": 2
         }
       ],
       "announced": "2026-11-24T15:02:00+00:00",
@@ -568,7 +581,7 @@
     "https://bsky.app/profile/glenngabe.bsky.social/post/3n254iceebk2r",
     "https://bsky.app/profile/lilyray.nyc/post/3mzy52ldzg22a"
   ],
-  "checkedAt": "2026-12-17T10:45:54.385Z",
-  "changedAt": "2026-12-17T10:45:54.385Z",
-  "statusChangedAt": "2026-12-17T10:45:54.385Z"
+  "checkedAt": "2026-12-18T13:03:42.126Z",
+  "changedAt": "2026-12-18T13:03:42.126Z",
+  "statusChangedAt": "2026-12-18T13:03:42.126Z"
 }

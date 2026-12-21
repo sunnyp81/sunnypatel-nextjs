@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-21",
   "frame": {
     "properties": 108,
     "responded": 108,
@@ -320,36 +320,48 @@
         "Perplexity": 4,
         "Claude": 2
       }
+    },
+    {
+      "weekStart": "2026-12-07",
+      "weekEnd": "2026-12-13",
+      "sessions": 30323,
+      "ai": 121,
+      "share": 0.4,
+      "assistants": {
+        "ChatGPT": 108,
+        "Gemini": 8,
+        "Perplexity": 5
+      }
     }
   ],
   "window": {
-    "start": "2026-11-09",
-    "end": "2026-12-06",
-    "sessions": 96978,
-    "ai": 514,
-    "share": 0.53,
-    "sitesWithSessions": 101,
-    "sitesWithAi": 34,
+    "start": "2026-11-16",
+    "end": "2026-12-13",
+    "sessions": 101826,
+    "ai": 515,
+    "share": 0.51,
+    "sitesWithSessions": 99,
+    "sitesWithAi": 36,
     "medianSiteShare": 0.0,
-    "largestSiteSessionShare": 8.58,
+    "largestSiteSessionShare": 13.7,
     "excludingLargest": {
-      "sessions": 88660,
-      "ai": 446,
-      "share": 0.5
+      "sessions": 87877,
+      "ai": 511,
+      "share": 0.58
     },
     "assistants": {
-      "ChatGPT": 484,
-      "Gemini": 13,
-      "Perplexity": 9,
-      "Claude": 7,
+      "ChatGPT": 478,
+      "Gemini": 19,
+      "Perplexity": 14,
+      "Claude": 3,
       "Microsoft Copilot": 1
     }
   },
   "prior": {
-    "start": "2026-10-12",
-    "end": "2026-11-08",
-    "sessions": 101163,
-    "ai": 702,
-    "share": 0.69
+    "start": "2026-10-19",
+    "end": "2026-11-15",
+    "sessions": 91521,
+    "ai": 639,
+    "share": 0.7
   }
 }

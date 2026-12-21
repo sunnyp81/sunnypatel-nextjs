@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { PUBLIC_IDENTITY } from "@/data/public-identity";
 import { BOOK } from "@/data/book-sources";
 import { personSchema } from "@/lib/schema";
 
@@ -181,14 +182,14 @@ export function buildEntityMap() {
   const person: EntityMapEntity = {
     entityId: PERSON_ID,
     "@type": "Person",
-    name: "Sunny Patel",
-    description: "Independent SEO and AI visibility consultant based in Reading, Berkshire, working directly with UK businesses on semantic SEO, technical SEO and AI search.",
+    name: PUBLIC_IDENTITY.name,
+    description: PUBLIC_IDENTITY.description,
     sameAs: (personSchema().sameAs as string[]) ?? [],
     // A Person cannot OFFERS (validator rule); each Service points back with PRODUCED_BY instead.
     hasChunks: [
       verbatimChunk(
         "c_001",
-        "I help businesses grow organic traffic through semantic SEO, topical authority, and AI-powered search strategies. Based in Berkshire, I combine 16+ years of SEO expertise with advanced AI tools to deliver measurable, sustainable results.",
+        PUBLIC_IDENTITY.description,
         pageUrl("/about/"),
         pageTitle(join(CONTENT, "pages", "about")),
         join(CONTENT, "pages", "about", "content.mdoc"),

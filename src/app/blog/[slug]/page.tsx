@@ -163,6 +163,16 @@ export default async function BlogPost({
               image: post.ogImage || undefined,
             }),
             personSchema(),
+            ...(slug === "perplexity-image-video-search-api" ? [{
+              "@type": "VideoObject",
+              name: "Perplexity Image & Video Search API: I Tested 20 Websites (40 Searches)",
+              description: "A 20-site experiment measuring ranked image and video retrieval in the Perplexity Search API.",
+              thumbnailUrl: "https://i.ytimg.com/vi/yvk3bv1Q6aM/hqdefault.jpg",
+              uploadDate: "2026-12-24",
+              duration: "PT3M36S",
+              embedUrl: "https://www.youtube-nocookie.com/embed/yvk3bv1Q6aM",
+              url: "https://youtu.be/yvk3bv1Q6aM",
+            }] : []),
             breadcrumbSchema([
               { name: "Home", url: "https://sunnypatel.co.uk/" },
               { name: "Blog", url: "https://sunnypatel.co.uk/blog/" },

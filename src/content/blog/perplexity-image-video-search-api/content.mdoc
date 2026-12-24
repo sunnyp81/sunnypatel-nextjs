@@ -1,0 +1,75 @@
+Perplexity launched dedicated image and video Search API endpoints on 23 December 2026. I tested them across 20 websites the following morning to see which visual content the API could retrieve for real buyer questions. The results showed a clear difference between image source visibility and video creator visibility.
+
+## At a glance
+
+1. **20 websites, 40 API requests:** 15 sites from my portfolio and five external comparisons.
+2. **323 returned hits:** 199 images and 124 videos.
+3. **DeadHangs appeared twice in image search:** positions 2 and 5, but no direct domain result in video search.
+4. **This is retrieval data:** not consumer AI rankings, impressions, traffic or sales.
+
+{% perplexity-video /%}
+
+## What Perplexity launched
+
+The Search API now has two endpoints for ranked visual retrieval. Both accept one question and return up to ten results. The image endpoint includes a page URL and a source. The video endpoint includes the result URL and publisher channel as well as information about the video.
+
+| Endpoint | What it returns | What I record |
+|---|---|---|
+| `POST /v1/search/images` | Ranked images | Source URL, rank, relevance |
+| `POST /v1/search/videos` | Ranked videos | Video URL, channel, rank, relevance |
+
+Perplexity's [23 December changelog](https://docs.perplexity.ai/docs/resources/changelog) confirms the release. The [image](https://docs.perplexity.ai/api-reference/search-images-post) and [video](https://docs.perplexity.ai/api-reference/search-videos-post) references describe the response fields. The API returns results rather than an AI-generated response.
+
+## How I tested the two search endpoints
+
+I chose one relevant unbranded question for each website before running the searches. Each question went through both endpoints with the country set to GB and the result limit set to ten. The 20-site public comparison contains 40 successful requests from 24 December 2026.
+
+{% chart type="bar" eyebrow="Returned results" title="Image and video hits across the 20-site comparison" data="Images:199|Videos:124" source="My Perplexity API experiment, 24 December 2026" highlight="Images" /%}
+
+The external websites were chosen to cover different sectors. This is a convenience sample rather than a statistically random sample. A returned hit is an item in an API response. It is not an impression, a unique web-wide match or a visit. I matched target domains after removing the www prefix and recorded video channel labels separately.
+
+## DeadHangs: two image placements, no direct-domain video placement
+
+For my DeadHangs site I used the question: **How do I use a dead hang timer and track my grip training progress?** Two pages appeared among the ten image results: the homepage at position 2 and the training-science page at position 5.
+
+![DeadHangs visual retrieval comparison: ten image hits including ranks two and five, ten video hits from other creators, zero direct domain video results](/images/blog/perplexity-deadhangs-comparison.png)
+
+The same question returned ten videos from other creators. No direct link to DeadHangs appeared in the video results. An original demonstration of the timer would be a sensible next experiment. I would repeat the same query before and after publishing it instead of assuming a ranking improvement.
+
+## AuditWeb and the external comparisons
+
+AuditWeb returned ten images and four videos for the question **How do I perform a website technical SEO audit with a checklist?** No direct AuditWeb URL appeared. Google Search Central was the second video result and Sitebulb was third. A practical audit walkthrough is a content opportunity to test.
+
+| Website | Image result | Video result | Question |
+|---|---|---|---|
+| DeadHangs | Own domain #2 and #5 | No direct domain link | How do I use a dead hang timer and track my grip training progress? |
+| AuditWeb | No target domain link | Google Search Central #2, Sitebulb #3 | How do I perform a website technical SEO audit with a checklist? |
+| Visit London | Own domain #6 | Visit London-named channel #2 | What are the best family attractions in London? |
+| RHS | No target domain link | RHS-named channel #1 | How do I prune an apple tree in winter in the UK? |
+
+The image domain and video channel are different ownership signals. Visit London and RHS channel names are API-reported labels rather than independent verification of publishers. No direct portfolio target-domain video URLs appeared in this sample. The absence of a website from one result list does not demonstrate that the business has no wider AI visibility.
+
+{% pullquote %}
+Measure the source URL, the video's creator and the relevance of the result separately. They answer different questions about discoverability.
+{% /pullquote %}
+
+## How to run your own visual AI visibility audit
+
+Start with five questions people ask before buying a product or choosing a service. Use exactly the same wording for image search and video search.
+
+{% process %}
+{% step title="Freeze the questions" detail="Record the exact query, country, date, endpoint and result limit." /%}
+{% step title="Record individual results" detail="Capture rank, source URL, channel label and relevance. Keep direct-domain and channel matches separate." /%}
+{% step title="Identify useful missing assets" detail="Look for a real product demonstration, explanatory diagram or tutorial you could make for that question." /%}
+{% step title="Repeat and reconcile" detail="Compare repeated snapshots. Check AI answer citations and actual visits, enquiries or orders independently." /%}
+{% /process %}
+
+The API can help identify what visual content deserves investigation. It cannot demonstrate what consumers actually see in Perplexity answers or whether an asset generates revenue. I would use this alongside my [AI referral traffic research](/blog/ai-referral-traffic-study/) and [Google Search Console multimodal search analysis](/blog/search-console-multimodal-filter/).
+
+{% perplexity-shorts /%}
+
+## What I would measure next
+
+A repeatable question panel gives you a baseline for visual discovery. Check the same questions across multiple days to separate a persistent pattern from a single snapshot. Then compare that evidence with the AI answers and customer journeys that matter to your business.
+
+If you want to find out whether your site is visible when buyers research your products or services in AI search, [request a free 20-minute SEO diagnosis](/contact/). We can look at your current visibility and agree which questions, content and conversion signals to examine first.

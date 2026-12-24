@@ -1,5 +1,6 @@
 import Markdoc, { type Config } from "@markdoc/markdoc";
 import React from "react";
+import { PerplexityMainVideo, PerplexityShorts } from "@/components/perplexity-visual-videos";
 import { hasLightVariant, lightVariantPath } from "@/lib/light-image";
 import { LiveAiFigure, LiveAiTracker, LiveUpdateTracker } from "@/components/live/live-stats";
 import { ServiceMiniCta } from "@/components/services/ServiceMiniCta";
@@ -75,6 +76,8 @@ export const markdocConfig: Config = {
     },
   },
   tags: {
+    "perplexity-video": { render: "PerplexityMainVideo", selfClosing: true },
+    "perplexity-shorts": { render: "PerplexityShorts", selfClosing: true },
     "live-ai-figure": { render: "LiveAiFigure", selfClosing: true },
     "live-ai-tracker": { render: "LiveAiTracker", selfClosing: true },
     "live-update-tracker": { render: "LiveUpdateTracker", selfClosing: true },
@@ -165,6 +168,8 @@ export function renderMarkdoc(content: any) {
     components: {
       MarkdocImage,
       MarkdocTable,
+      PerplexityMainVideo,
+      PerplexityShorts,
       ServiceMiniCta,
       GlowPullquote,
       GlowStat,

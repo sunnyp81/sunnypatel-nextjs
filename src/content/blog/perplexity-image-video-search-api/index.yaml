@@ -1,0 +1,30 @@
+title: 'Perplexity Image and Video Search API: My 20-Site Experiment'
+metaTitle: 'Perplexity Image & Video Search API: 20-Site Test'
+description: 'I tested Perplexity’s new visual search APIs across 20 websites and 40 UK searches. See the results, videos and a repeatable AI visibility audit.'
+ogImage: '/images/blog/hero-perplexity-visual-search.png'
+date: '2026-12-24'
+lastUpdated: '2026-12-24'
+tags:
+- AI Search
+- AI Visibility
+- Image SEO
+- Video SEO
+faqs:
+- question: 'What did Perplexity launch on 23 December 2026?'
+  answer: 'Two Search API endpoints that return ranked image and video results for a single query. Each returns up to ten hits rather than a generated answer.'
+- question: 'Does a Perplexity API result mean my brand will appear in its consumer answers?'
+  answer: 'No. The API measures retrieval for a query at a point in time. Consumer answers, citations and actual referrals are separate measurements.'
+- question: 'What did the 20-site test find?'
+  answer: 'The 40 requests returned 199 image results and 124 video results. DeadHangs appeared twice in image search at positions two and five. No portfolio target domains appeared as direct video result URLs.'
+- question: 'How can I audit my own visual AI visibility?'
+  answer: 'Choose unbranded buyer questions and run the same questions through both endpoints. Record rank, source URL, relevance and video channel separately. Repeat the test and compare the results with real enquiries and referral traffic.'
+keyStats:
+- value: '20'
+  label: 'websites'
+  source: 'Public test sample'
+- value: '40'
+  label: 'successful searches'
+  source: 'Perplexity Search API'
+- value: '323'
+  label: 'returned hits'
+  source: '24 December 2026'
